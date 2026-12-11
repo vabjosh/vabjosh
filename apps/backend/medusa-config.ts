@@ -1,6 +1,8 @@
 import { QUOTE_MODULE } from "./src/modules/quote";
 import { APPROVAL_MODULE } from "./src/modules/approval";
 import { COMPANY_MODULE } from "./src/modules/company";
+import { STORE_BRANDING_MODULE } from "./src/modules/store-branding";
+import { EXCHANGE_RATES_MODULE } from "./src/modules/exchange-rates";
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils";
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
@@ -28,6 +30,12 @@ module.exports = defineConfig({
     },
     [APPROVAL_MODULE]: {
       resolve: "./modules/approval",
+    },
+    [STORE_BRANDING_MODULE]: {
+      resolve: "./modules/store-branding",
+    },
+    [EXCHANGE_RATES_MODULE]: {
+      resolve: "./modules/exchange-rates",
     },
     [Modules.CACHE]: {
       resolve: "@medusajs/medusa/cache-redis",

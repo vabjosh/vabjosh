@@ -1,9 +1,21 @@
 import { getBaseURL } from "@/lib/util/env"
 import { Toaster } from "@medusajs/ui"
 import { Analytics } from "@vercel/analytics/next"
-import { GeistSans } from "geist/font/sans"
+import { Noto_Sans, Noto_Sans_Devanagari } from "next/font/google"
 import { Metadata } from "next"
 import "@/styles/globals.css"
+
+const notoSans = Noto_Sans({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-noto-sans",
+})
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  display: "swap",
+  variable: "--font-noto-sans-devanagari",
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
@@ -11,7 +23,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-mode="light" className={GeistSans.variable}>
+    <html
+      lang="en"
+      data-mode="light"
+      className={`${notoSans.variable} ${notoSansDevanagari.variable}`}
+    >
       <head>
         <link rel="ucp" href="/.well-known/ucp" />
       </head>

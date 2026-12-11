@@ -24,7 +24,12 @@ module.exports = {
         "2xlarge": "1920px",
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)"],
+        sans: [
+          "var(--font-noto-sans)",
+          "var(--font-noto-sans-devanagari)",
+          "system-ui",
+          "sans-serif",
+        ],
       },
       keyframes: {
         "accordion-open": {
