@@ -22,3 +22,4 @@ export * from "./return-requests";
 export * from "./payment-providers";
 export * from "./invoices";
 export * from "./notification-templates";
+export * from "./analytics";
