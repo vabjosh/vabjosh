@@ -23,6 +23,7 @@ import { SHIPMENT_TRACKING_MODULE } from "./src/modules/shipment-tracking";
 import { RETURN_REQUESTS_MODULE } from "./src/modules/return-requests";
 import { INVOICING_MODULE } from "./src/modules/invoicing";
 import { NOTIFICATION_TEMPLATES_MODULE } from "./src/modules/notification-templates";
+import { AUDIT_LOG_MODULE } from "./src/modules/audit-log";
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils";
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
@@ -116,6 +117,9 @@ module.exports = defineConfig({
     },
     [NOTIFICATION_TEMPLATES_MODULE]: {
       resolve: "./modules/notification-templates",
+    },
+    [AUDIT_LOG_MODULE]: {
+      resolve: "./modules/audit-log",
     },
     [Modules.PAYMENT]: {
       resolve: "@medusajs/medusa/payment",
