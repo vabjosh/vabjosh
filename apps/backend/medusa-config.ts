@@ -17,6 +17,10 @@ import { CREDIT_ACCOUNTS_MODULE } from "./src/modules/credit-accounts";
 import { PURCHASE_ORDERS_MODULE } from "./src/modules/purchase-orders";
 import { INDIA_TAX_MODULE } from "./src/modules/india-tax";
 import { PIN_SERVICEABILITY_MODULE } from "./src/modules/pin-serviceability";
+import { CART_RULES_MODULE } from "./src/modules/cart-rules";
+import { ORDER_TIMELINE_MODULE } from "./src/modules/order-timeline";
+import { SHIPMENT_TRACKING_MODULE } from "./src/modules/shipment-tracking";
+import { RETURN_REQUESTS_MODULE } from "./src/modules/return-requests";
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils";
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
@@ -92,6 +96,18 @@ module.exports = defineConfig({
     },
     [PIN_SERVICEABILITY_MODULE]: {
       resolve: "./modules/pin-serviceability",
+    },
+    [CART_RULES_MODULE]: {
+      resolve: "./modules/cart-rules",
+    },
+    [ORDER_TIMELINE_MODULE]: {
+      resolve: "./modules/order-timeline",
+    },
+    [SHIPMENT_TRACKING_MODULE]: {
+      resolve: "./modules/shipment-tracking",
+    },
+    [RETURN_REQUESTS_MODULE]: {
+      resolve: "./modules/return-requests",
     },
     [Modules.CACHE]: {
       resolve: "@medusajs/medusa/cache-redis",
