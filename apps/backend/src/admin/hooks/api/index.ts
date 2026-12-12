@@ -7,3 +7,4 @@ export * from "./regions";
 export * from "./variants";
 export * from "./customers";
 export * from "./store-branding";
+export * from "./textile-attributes";
