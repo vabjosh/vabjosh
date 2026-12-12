@@ -8,6 +8,8 @@ import { SIZE_CHARTS_MODULE } from "./src/modules/size-charts";
 import { INDIA_DECLARATIONS_MODULE } from "./src/modules/india-declarations";
 import { WHOLESALE_PACKS_MODULE } from "./src/modules/wholesale-packs";
 import { FABRIC_SELLING_MODULE } from "./src/modules/fabric-selling";
+import { DYE_LOT_BATCH_MODULE } from "./src/modules/dye-lot-batch";
+import { INVENTORY_MOVEMENTS_MODULE } from "./src/modules/inventory-movements";
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils";
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
@@ -56,6 +58,12 @@ module.exports = defineConfig({
     },
     [FABRIC_SELLING_MODULE]: {
       resolve: "./modules/fabric-selling",
+    },
+    [DYE_LOT_BATCH_MODULE]: {
+      resolve: "./modules/dye-lot-batch",
+    },
+    [INVENTORY_MOVEMENTS_MODULE]: {
+      resolve: "./modules/inventory-movements",
     },
     [Modules.CACHE]: {
       resolve: "@medusajs/medusa/cache-redis",

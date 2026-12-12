@@ -8,3 +8,5 @@ export * from "./variants";
 export * from "./customers";
 export * from "./store-branding";
 export * from "./textile-attributes";
+export * from "./dye-lot-batches";
+export * from "./inventory-movements";
