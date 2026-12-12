@@ -10,3 +10,4 @@ export * from "./store-branding";
 export * from "./textile-attributes";
 export * from "./dye-lot-batches";
 export * from "./inventory-movements";
+export * from "./pricing-rules";

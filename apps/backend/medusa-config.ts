@@ -10,6 +10,7 @@ import { WHOLESALE_PACKS_MODULE } from "./src/modules/wholesale-packs";
 import { FABRIC_SELLING_MODULE } from "./src/modules/fabric-selling";
 import { DYE_LOT_BATCH_MODULE } from "./src/modules/dye-lot-batch";
 import { INVENTORY_MOVEMENTS_MODULE } from "./src/modules/inventory-movements";
+import { PRICING_RULES_MODULE } from "./src/modules/pricing-rules";
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils";
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
@@ -64,6 +65,9 @@ module.exports = defineConfig({
     },
     [INVENTORY_MOVEMENTS_MODULE]: {
       resolve: "./modules/inventory-movements",
+    },
+    [PRICING_RULES_MODULE]: {
+      resolve: "./modules/pricing-rules",
     },
     [Modules.CACHE]: {
       resolve: "@medusajs/medusa/cache-redis",
