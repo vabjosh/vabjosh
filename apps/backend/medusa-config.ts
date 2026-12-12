@@ -3,6 +3,11 @@ import { APPROVAL_MODULE } from "./src/modules/approval";
 import { COMPANY_MODULE } from "./src/modules/company";
 import { STORE_BRANDING_MODULE } from "./src/modules/store-branding";
 import { EXCHANGE_RATES_MODULE } from "./src/modules/exchange-rates";
+import { TEXTILE_ATTRIBUTES_MODULE } from "./src/modules/textile-attributes";
+import { SIZE_CHARTS_MODULE } from "./src/modules/size-charts";
+import { INDIA_DECLARATIONS_MODULE } from "./src/modules/india-declarations";
+import { WHOLESALE_PACKS_MODULE } from "./src/modules/wholesale-packs";
+import { FABRIC_SELLING_MODULE } from "./src/modules/fabric-selling";
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils";
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
@@ -36,6 +41,21 @@ module.exports = defineConfig({
     },
     [EXCHANGE_RATES_MODULE]: {
       resolve: "./modules/exchange-rates",
+    },
+    [TEXTILE_ATTRIBUTES_MODULE]: {
+      resolve: "./modules/textile-attributes",
+    },
+    [SIZE_CHARTS_MODULE]: {
+      resolve: "./modules/size-charts",
+    },
+    [INDIA_DECLARATIONS_MODULE]: {
+      resolve: "./modules/india-declarations",
+    },
+    [WHOLESALE_PACKS_MODULE]: {
+      resolve: "./modules/wholesale-packs",
+    },
+    [FABRIC_SELLING_MODULE]: {
+      resolve: "./modules/fabric-selling",
     },
     [Modules.CACHE]: {
       resolve: "@medusajs/medusa/cache-redis",
