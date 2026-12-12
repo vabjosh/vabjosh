@@ -1,0 +1,52 @@
+import { model } from "@medusajs/framework/utils";
+import { InvoiceLineItem } from "./invoice-line-item";
+
+export const Invoice = model.define("invoice", {
+  id: model.id({ prefix: "inv" }).primaryKey(),
+  invoice_number: model.text().searchable(),
+  invoice_type: model
+    .enum(["tax_invoice", "proforma", "credit_note", "debit_note"])
+    .default("tax_invoice"),
+  status: model
+    .enum(["draft", "issued", "sent", "partially_paid", "paid", "overdue", "cancelled", "void"])
+    .default("draft"),
+  order_id: model.text().nullable(),
+  company_id: model.text().nullable(),
+  customer_id: model.text().nullable(),
+  currency_code: model.text().default("INR"),
+  subtotal: model.bigNumber().default(0),
+  discount_total: model.bigNumber().default(0),
+  shipping_total: model.bigNumber().default(0),
+  tax_total: model.bigNumber().default(0),
+  cgst_total: model.bigNumber().default(0),
+  sgst_total: model.bigNumber().default(0),
+  igst_total: model.bigNumber().default(0),
+  cess_total: model.bigNumber().default(0),
+  grand_total: model.bigNumber().default(0),
+  amount_paid: model.bigNumber().default(0),
+  amount_due: model.bigNumber().default(0),
+  seller_gstin: model.text().nullable(),
+  seller_state_code: model.text().nullable(),
+  seller_name: model.text().nullable(),
+  seller_address: model.text().nullable(),
+  buyer_gstin: model.text().nullable(),
+  buyer_state_code: model.text().nullable(),
+  buyer_name: model.text().nullable(),
+  buyer_address: model.text().nullable(),
+  place_of_supply: model.text().nullable(),
+  is_inter_state: model.boolean().default(false),
+  hsn_summary: model.json().nullable(),
+  irn: model.text().nullable(),
+  irn_generated_at: model.dateTime().nullable(),
+  ack_number: model.text().nullable(),
+  qr_code: model.text().nullable(),
+  e_way_bill_number: model.text().nullable(),
+  issue_date: model.dateTime(),
+  due_date: model.dateTime().nullable(),
+  paid_at: model.dateTime().nullable(),
+  cancelled_at: model.dateTime().nullable(),
+  notes: model.text().nullable(),
+  original_invoice_id: model.text().nullable(),
+  line_items: model.hasMany(() => InvoiceLineItem),
+  metadata: model.json().nullable(),
+});

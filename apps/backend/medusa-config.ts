@@ -21,6 +21,8 @@ import { CART_RULES_MODULE } from "./src/modules/cart-rules";
 import { ORDER_TIMELINE_MODULE } from "./src/modules/order-timeline";
 import { SHIPMENT_TRACKING_MODULE } from "./src/modules/shipment-tracking";
 import { RETURN_REQUESTS_MODULE } from "./src/modules/return-requests";
+import { INVOICING_MODULE } from "./src/modules/invoicing";
+import { NOTIFICATION_TEMPLATES_MODULE } from "./src/modules/notification-templates";
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils";
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
@@ -108,6 +110,12 @@ module.exports = defineConfig({
     },
     [RETURN_REQUESTS_MODULE]: {
       resolve: "./modules/return-requests",
+    },
+    [INVOICING_MODULE]: {
+      resolve: "./modules/invoicing",
+    },
+    [NOTIFICATION_TEMPLATES_MODULE]: {
+      resolve: "./modules/notification-templates",
     },
     [Modules.PAYMENT]: {
       resolve: "@medusajs/medusa/payment",
