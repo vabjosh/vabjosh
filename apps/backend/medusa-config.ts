@@ -12,6 +12,9 @@ import { DYE_LOT_BATCH_MODULE } from "./src/modules/dye-lot-batch";
 import { INVENTORY_MOVEMENTS_MODULE } from "./src/modules/inventory-movements";
 import { PRICING_RULES_MODULE } from "./src/modules/pricing-rules";
 import { CONSENT_MANAGEMENT_MODULE } from "./src/modules/consent-management";
+import { BUSINESS_VERIFICATION_MODULE } from "./src/modules/business-verification";
+import { CREDIT_ACCOUNTS_MODULE } from "./src/modules/credit-accounts";
+import { PURCHASE_ORDERS_MODULE } from "./src/modules/purchase-orders";
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils";
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
@@ -72,6 +75,15 @@ module.exports = defineConfig({
     },
     [CONSENT_MANAGEMENT_MODULE]: {
       resolve: "./modules/consent-management",
+    },
+    [BUSINESS_VERIFICATION_MODULE]: {
+      resolve: "./modules/business-verification",
+    },
+    [CREDIT_ACCOUNTS_MODULE]: {
+      resolve: "./modules/credit-accounts",
+    },
+    [PURCHASE_ORDERS_MODULE]: {
+      resolve: "./modules/purchase-orders",
     },
     [Modules.CACHE]: {
       resolve: "@medusajs/medusa/cache-redis",

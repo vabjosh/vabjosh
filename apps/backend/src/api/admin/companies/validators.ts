@@ -18,6 +18,12 @@ export const AdminCreateCompany = z
     zip: z.string().optional(),
     country: z.string().optional(),
     logo_url: z.string().optional(),
+    gstin: z.string().optional(),
+    pan: z.string().optional(),
+    tax_id: z.string().optional(),
+    business_type: z.enum(["sole_proprietorship", "partnership", "llp", "pvt_ltd", "ltd", "opc", "trust", "other"]).optional(),
+    verification_status: z.enum(["unverified", "pending", "verified", "rejected", "suspended"]).optional(),
+    wholesale_tier_id: z.string().optional().nullable(),
   })
   .strict();
 
@@ -34,6 +40,12 @@ export const AdminUpdateCompany = z
     zip: z.string().optional(),
     country: z.string().optional(),
     logo_url: z.string().optional().nullable(),
+    gstin: z.string().optional().nullable(),
+    pan: z.string().optional().nullable(),
+    tax_id: z.string().optional().nullable(),
+    business_type: z.enum(["sole_proprietorship", "partnership", "llp", "pvt_ltd", "ltd", "opc", "trust", "other"]).optional(),
+    verification_status: z.enum(["unverified", "pending", "verified", "rejected", "suspended"]).optional(),
+    wholesale_tier_id: z.string().optional().nullable(),
   })
   .strict();
 

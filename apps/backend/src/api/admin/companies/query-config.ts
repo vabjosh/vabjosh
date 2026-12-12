@@ -11,6 +11,12 @@ export const adminCompanyFields = [
   "zip",
   "country",
   "currency_code",
+  "gstin",
+  "pan",
+  "tax_id",
+  "business_type",
+  "verification_status",
+  "wholesale_tier_id",
   "*employees",
 ];
 

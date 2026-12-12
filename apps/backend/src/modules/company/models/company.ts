@@ -20,5 +20,15 @@ export const Company = model.define("company", {
   spending_limit_reset_frequency: model
     .enum(["never", "daily", "weekly", "monthly", "yearly"])
     .default("monthly"),
+  gstin: model.text().nullable(),
+  pan: model.text().nullable(),
+  tax_id: model.text().nullable(),
+  business_type: model
+    .enum(["sole_proprietorship", "partnership", "llp", "pvt_ltd", "ltd", "opc", "trust", "other"])
+    .default("other"),
+  verification_status: model
+    .enum(["unverified", "pending", "verified", "rejected", "suspended"])
+    .default("unverified"),
+  wholesale_tier_id: model.text().nullable(),
   employees: model.hasMany(() => Employee),
 });
