@@ -15,6 +15,8 @@ import { CONSENT_MANAGEMENT_MODULE } from "./src/modules/consent-management";
 import { BUSINESS_VERIFICATION_MODULE } from "./src/modules/business-verification";
 import { CREDIT_ACCOUNTS_MODULE } from "./src/modules/credit-accounts";
 import { PURCHASE_ORDERS_MODULE } from "./src/modules/purchase-orders";
+import { INDIA_TAX_MODULE } from "./src/modules/india-tax";
+import { PIN_SERVICEABILITY_MODULE } from "./src/modules/pin-serviceability";
 import { loadEnv, defineConfig, Modules } from "@medusajs/framework/utils";
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
@@ -84,6 +86,12 @@ module.exports = defineConfig({
     },
     [PURCHASE_ORDERS_MODULE]: {
       resolve: "./modules/purchase-orders",
+    },
+    [INDIA_TAX_MODULE]: {
+      resolve: "./modules/india-tax",
+    },
+    [PIN_SERVICEABILITY_MODULE]: {
+      resolve: "./modules/pin-serviceability",
     },
     [Modules.CACHE]: {
       resolve: "@medusajs/medusa/cache-redis",
