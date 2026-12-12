@@ -109,6 +109,62 @@ module.exports = defineConfig({
     [RETURN_REQUESTS_MODULE]: {
       resolve: "./modules/return-requests",
     },
+    [Modules.PAYMENT]: {
+      resolve: "@medusajs/medusa/payment",
+      options: {
+        providers: [
+          ...(process.env.STRIPE_API_KEY
+            ? [
+                {
+                  resolve: "@medusajs/medusa/payment-stripe",
+                  id: "stripe",
+                  options: {
+                    apiKey: process.env.STRIPE_API_KEY,
+                    webhookSecret: process.env.STRIPE_WEBHOOK_SECRET || "",
+                  },
+                },
+              ]
+            : []),
+          ...(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET
+            ? [
+                {
+                  resolve: "./src/modules/payment-razorpay",
+                  id: "razorpay",
+                  options: {
+                    key_id: process.env.RAZORPAY_KEY_ID,
+                    key_secret: process.env.RAZORPAY_KEY_SECRET,
+                    webhook_secret: process.env.RAZORPAY_WEBHOOK_SECRET || "",
+                  },
+                },
+              ]
+            : []),
+          ...(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET
+            ? [
+                {
+                  resolve: "./src/modules/payment-paypal",
+                  id: "paypal",
+                  options: {
+                    client_id: process.env.PAYPAL_CLIENT_ID,
+                    client_secret: process.env.PAYPAL_CLIENT_SECRET,
+                    sandbox: process.env.PAYPAL_SANDBOX !== "false",
+                    webhook_id: process.env.PAYPAL_WEBHOOK_ID || "",
+                  },
+                },
+              ]
+            : []),
+          {
+            resolve: "./src/modules/payment-cod",
+            id: "cod",
+            options: {
+              max_amount: Number(process.env.COD_MAX_AMOUNT || "50000"),
+              min_amount: Number(process.env.COD_MIN_AMOUNT || "0"),
+              cod_fee: Number(process.env.COD_FEE || "0"),
+              allowed_currencies: ["inr"],
+            },
+          },
+        ],
+      },
+    },
     [Modules.CACHE]: {
       resolve: "@medusajs/medusa/cache-redis",
       options: { redisUrl },

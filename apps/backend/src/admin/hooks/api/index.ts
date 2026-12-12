@@ -19,3 +19,4 @@ export * from "./cart-rules"
 export * from "./order-timeline"
 export * from "./shipment-tracking"
 export * from "./return-requests";
+export * from "./payment-providers";
