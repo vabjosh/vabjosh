@@ -177,19 +177,23 @@ module.exports = defineConfig({
         ],
       },
     },
-    [Modules.CACHE]: {
-      resolve: "@medusajs/medusa/cache-redis",
-      options: { redisUrl },
-    },
-    [Modules.EVENT_BUS]: {
-      resolve: "@medusajs/medusa/event-bus-redis",
-      options: { redisUrl },
-    },
-    [Modules.WORKFLOW_ENGINE]: {
-      resolve: "@medusajs/medusa/workflow-engine-redis",
-      options: {
-        redis: { redisUrl },
-      },
-    },
+    ...(redisUrl
+      ? {
+          [Modules.CACHE]: {
+            resolve: "@medusajs/medusa/cache-redis",
+            options: { redisUrl },
+          },
+          [Modules.EVENT_BUS]: {
+            resolve: "@medusajs/medusa/event-bus-redis",
+            options: { redisUrl },
+          },
+          [Modules.WORKFLOW_ENGINE]: {
+            resolve: "@medusajs/medusa/workflow-engine-redis",
+            options: {
+              redis: { redisUrl },
+            },
+          },
+        }
+      : {}),
   },
 });
