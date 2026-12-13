@@ -1,7 +1,10 @@
 import { Tooltip } from "@medusajs/ui";
-import { format } from "date-fns/format";
 import { useTranslation } from "react-i18next";
 import { PlaceholderCell } from "./placeholder-cell";
+
+function formatDate(date: Date, options: Intl.DateTimeFormatOptions): string {
+  return new Intl.DateTimeFormat("en-GB", options).format(date);
+}
 
 type DateCellProps = {
   date?: Date | string | null;
@@ -15,21 +18,22 @@ export const DateCell = ({ date }: DateCellProps) => {
   const value = new Date(date);
   value.setMinutes(value.getMinutes() - value.getTimezoneOffset());
 
-  const hour12 = Intl.DateTimeFormat().resolvedOptions().hour12;
-  const timestampFormat = hour12 ? "dd MMM yyyy hh:MM a" : "dd MMM yyyy HH:MM";
+  const shortDate = formatDate(value, { day: "2-digit", month: "short", year: "numeric" });
+  const fullTimestamp = formatDate(value, {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
   return (
     <div className="flex h-full w-full items-center overflow-hidden">
       <Tooltip
         className="z-10"
-        content={
-          <span className="text-pretty">{`${format(
-            value,
-            timestampFormat
-          )}`}</span>
-        }
+        content={<span className="text-pretty">{fullTimestamp}</span>}
       >
-        <span className="truncate">{format(value, "dd MMM yyyy")}</span>
+        <span className="truncate">{shortDate}</span>
       </Tooltip>
     </div>
   );
