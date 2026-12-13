@@ -15,7 +15,7 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
 export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const exchangeRateService = req.scope.resolve(EXCHANGE_RATES_MODULE);
 
-  const rate = await exchangeRateService.createExchangeRates(req.body);
+  const rate = await exchangeRateService.createExchangeRates(req.body as any);
 
   res.status(201).json({ exchange_rate: rate });
 };

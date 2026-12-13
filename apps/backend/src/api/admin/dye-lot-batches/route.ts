@@ -30,7 +30,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(DYE_LOT_BATCH_MODULE)
 
-  const batch = await service.createDyeLotBatches(req.body)
+  const batch = await service.createDyeLotBatches(req.body as any)
 
   res.status(201).json({ dye_lot_batch: batch })
 }

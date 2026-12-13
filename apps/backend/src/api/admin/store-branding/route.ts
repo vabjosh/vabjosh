@@ -17,7 +17,7 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
 export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const storeBrandingService = req.scope.resolve(STORE_BRANDING_MODULE);
 
-  const branding = await storeBrandingService.createStoreBrandings(req.body);
+  const branding = await storeBrandingService.createStoreBrandings(req.body as any);
 
   res.status(201).json({ store_branding: branding });
 };

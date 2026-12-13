@@ -41,7 +41,7 @@ export const POST = async (
   const { id } = req.params;
 
   await updateCompaniesWorkflow.run({
-    input: { ...req.body, id },
+    input: { ...(req.body as any), id },
     container: req.scope,
   });
 

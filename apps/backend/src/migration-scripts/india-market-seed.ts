@@ -43,8 +43,8 @@ export default async function india_market_seed({
   }
 
   // Add INR to supported currencies if not already present
-  const hasInr = store.supported_currencies?.some(
-    (c: { currency_code: string }) => c.currency_code === "inr"
+  const hasInr = (store.supported_currencies || []).some(
+    (c: any) => c?.currency_code === "inr"
   );
 
   if (!hasInr) {
@@ -55,8 +55,8 @@ export default async function india_market_seed({
         update: {
           supported_currencies: [
             ...(store.supported_currencies || []).map(
-              (c: { currency_code: string; is_default: boolean }) => ({
-                currency_code: c.currency_code,
+              (c: any) => ({
+                currency_code: c?.currency_code,
                 is_default: false,
               })
             ),

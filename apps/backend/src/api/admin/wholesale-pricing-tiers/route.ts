@@ -22,6 +22,6 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(PRICING_RULES_MODULE)
-  const tier = await service.createWholesalePricingTiers(req.body)
+  const tier = await service.createWholesalePricingTiers(req.body as any)
   res.status(201).json({ wholesale_pricing_tier: tier })
 }

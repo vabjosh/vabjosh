@@ -22,6 +22,6 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(CONSENT_MANAGEMENT_MODULE)
-  const purpose = await service.createConsentPurposes(req.body)
+  const purpose = await service.createConsentPurposes(req.body as any)
   res.status(201).json({ consent_purpose: purpose })
 }

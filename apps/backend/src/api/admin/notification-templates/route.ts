@@ -24,6 +24,6 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(NOTIFICATION_TEMPLATES_MODULE);
-  const template = await service.createNotificationTemplates(req.body);
+  const template = await service.createNotificationTemplates(req.body as any);
   res.status(201).json({ notification_template: template });
 }

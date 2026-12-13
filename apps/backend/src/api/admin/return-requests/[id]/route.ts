@@ -18,10 +18,11 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
   const updated = await returnService.updateReturnRequests({
     id: req.params.id,
-    ...req.body,
+    ...(req.body as any),
   })
 
-  if (req.body.status && req.body.status !== existing.status) {
+  const body = req.body as any
+  if (body.status && body.status !== existing.status) {
     const eventMap: Record<string, { type: string; title: string }> = {
       approved: {
         type: existing.request_type === "exchange" ? "exchange_requested" : "return_requested",
@@ -49,33 +50,33 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
       },
     }
 
-    const eventInfo = eventMap[req.body.status]
+    const eventInfo = eventMap[body.status]
     if (eventInfo) {
       await timelineService.createOrderTimelineEvents({
         order_id: existing.order_id,
         event_type: eventInfo.type,
         title: eventInfo.title,
-        description: req.body.admin_notes || null,
+        description: body.admin_notes || null,
         actor_type: "admin",
         metadata: {
           return_request_id: req.params.id,
           old_status: existing.status,
-          new_status: req.body.status,
+          new_status: body.status,
         },
       })
     }
 
-    if (req.body.status === "approved") {
+    if (body.status === "approved") {
       await returnService.updateReturnRequests({
         id: req.params.id,
         approved_at: new Date().toISOString(),
       })
-    } else if (req.body.status === "items_received") {
+    } else if (body.status === "items_received") {
       await returnService.updateReturnRequests({
         id: req.params.id,
         received_at: new Date().toISOString(),
       })
-    } else if (req.body.status === "completed" && existing.refund_amount) {
+    } else if (body.status === "completed" && existing.refund_amount) {
       await returnService.updateReturnRequests({
         id: req.params.id,
         refunded_at: new Date().toISOString(),

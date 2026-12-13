@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
-import { sdk } from "../../lib/sdk"
+import { sdk } from "../../lib/client"
 
 const DYE_LOT_BATCH_QUERY_KEY = "dye-lot-batches"
 

@@ -12,7 +12,7 @@ export const POST = async (
 ) => {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY);
   const { id } = req.params;
-  const { group_id } = req.body;
+  const { group_id } = req.body as any;
 
   await addCompanyToCustomerGroupWorkflow.run({
     input: { company_id: id, group_id },

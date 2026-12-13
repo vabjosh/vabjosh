@@ -5,7 +5,8 @@ import { getCartApprovalStatus } from "../../utils/get-cart-approval-status";
 import { CART_RULES_MODULE } from "../../modules/cart-rules";
 import { FABRIC_SELLING_MODULE } from "../../modules/fabric-selling";
 
-addToCartWorkflow.hooks.validate(async ({ cart, items }, { container }) => {
+addToCartWorkflow.hooks.validate(async ({ input, cart }, { container }) => {
+  const items = (input as any)?.items || [];
   const query = container.resolve(ContainerRegistrationKeys.QUERY);
 
   const {

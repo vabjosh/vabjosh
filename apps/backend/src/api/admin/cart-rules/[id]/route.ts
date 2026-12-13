@@ -11,7 +11,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const cartRulesService = req.scope.resolve(CART_RULES_MODULE)
   const rule = await cartRulesService.updateCartRules({
     id: req.params.id,
-    ...req.body,
+    ...(req.body as any),
   })
   res.json({ cart_rule: rule })
 }

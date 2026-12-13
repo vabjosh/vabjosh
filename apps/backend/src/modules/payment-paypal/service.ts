@@ -132,6 +132,7 @@ class PayPalPaymentProviderService extends AbstractPaymentProvider<PayPalOptions
     input: InitiatePaymentInput
   ): Promise<InitiatePaymentOutput> {
     const { amount, currency_code, context } = input
+    const ctx = context as Record<string, any> | undefined
 
     const order = await this.paypalRequest("POST", "/v2/checkout/orders", {
       intent: "CAPTURE",
@@ -139,9 +140,9 @@ class PayPalPaymentProviderService extends AbstractPaymentProvider<PayPalOptions
         {
           amount: {
             currency_code: currency_code.toUpperCase(),
-            value: amount.toFixed(2),
+            value: Number(amount).toFixed(2),
           },
-          custom_id: context?.session_id || "",
+          custom_id: ctx?.session_id || "",
         },
       ],
       payment_source: {
@@ -302,7 +303,7 @@ class PayPalPaymentProviderService extends AbstractPaymentProvider<PayPalOptions
       {
         amount: {
           currency_code: ((input.data as any)?.currency || "USD").toUpperCase(),
-          value: input.amount.toFixed(2),
+          value: Number(input.amount).toFixed(2),
         },
       }
     )

@@ -25,8 +25,8 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(PIN_SERVICEABILITY_MODULE);
 
-  const items = Array.isArray(req.body) ? req.body : [req.body];
-  const results = [];
+  const items: any[] = Array.isArray(req.body as any) ? (req.body as any) : [req.body];
+  const results: any[] = [];
 
   for (const item of items) {
     const result = await service.createPinServiceabilities(item);

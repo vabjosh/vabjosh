@@ -30,11 +30,11 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   if (existing.length) {
     declaration = await service.updateIndiaProductDeclarations({
       id: existing[0].id,
-      ...req.body,
+      ...(req.body as any),
     });
   } else {
     declaration = await service.createIndiaProductDeclarations({
-      ...req.body,
+      ...(req.body as any),
       product_id: req.params.productId,
     });
   }

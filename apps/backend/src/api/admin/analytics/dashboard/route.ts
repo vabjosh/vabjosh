@@ -28,7 +28,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   ] = await Promise.all([
     orderService.listAndCountOrders({}, { take: 1 }),
     orderService.listAndCountOrders(
-      { created_at: { $gte: thirtyDaysAgo } },
+      { created_at: { $gte: thirtyDaysAgo.toISOString() } },
       { take: 1000 }
     ),
     customerService.listAndCountCustomers({}, { take: 1 }),
@@ -36,7 +36,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     invoicingService.listAndCountInvoices({}, { take: 1 }),
     creditService.listAndCountCreditAccounts({ is_active: true }, { take: 1000 }),
     returnService.listAndCountReturnRequests(
-      { created_at: { $gte: thirtyDaysAgo } },
+      { created_at: { $gte: thirtyDaysAgo.toISOString() } },
       { take: 1 }
     ),
   ]);

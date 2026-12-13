@@ -24,8 +24,8 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(CREDIT_ACCOUNTS_MODULE);
 
   const account = await service.createCreditAccounts({
-    ...req.body,
-    balance_available: req.body.credit_limit ?? 0,
+    ...(req.body as any),
+    balance_available: (req.body as any).credit_limit ?? 0,
   });
 
   res.status(201).json({ credit_account: account });

@@ -16,6 +16,6 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const trackingService = req.scope.resolve(SHIPMENT_TRACKING_MODULE)
-  const shipment = await trackingService.createShipmentTrackings(req.body)
+  const shipment = await trackingService.createShipmentTrackings(req.body as any)
   res.status(201).json({ shipment })
 }

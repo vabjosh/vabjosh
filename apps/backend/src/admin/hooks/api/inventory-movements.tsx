@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
-import { sdk } from "../../lib/sdk"
+import { sdk } from "../../lib/client"
 
 const MOVEMENT_QUERY_KEY = "inventory-movements"
 const ALERT_QUERY_KEY = "low-stock-alerts"

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { sdk } from "../../lib/sdk";
+import { sdk } from "../../lib/client";
 
 export const useInvoices = (query?: Record<string, any>) => {
   return useQuery({

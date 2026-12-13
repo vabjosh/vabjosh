@@ -11,7 +11,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     quantity,
     seller_state_code,
     buyer_state_code,
-  } = req.body;
+  } = req.body as any;
 
   if (!hsn_code || item_price === undefined || !seller_state_code || !buyer_state_code) {
     throw new MedusaError(

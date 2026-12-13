@@ -5,7 +5,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(PURCHASE_ORDERS_MODULE);
 
   const item = await service.createPurchaseOrderItems({
-    ...req.body,
+    ...(req.body as any),
     purchase_order_id: req.params.id,
   });
 

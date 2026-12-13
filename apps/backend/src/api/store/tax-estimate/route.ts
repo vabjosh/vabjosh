@@ -5,7 +5,7 @@ import { INDIA_TAX_MODULE } from "../../../modules/india-tax";
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(INDIA_TAX_MODULE);
 
-  const { items, buyer_state_code } = req.body;
+  const { items, buyer_state_code } = req.body as any;
 
   if (!items?.length || !buyer_state_code) {
     throw new MedusaError(
@@ -17,7 +17,10 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const sellerStateCode = process.env.SELLER_STATE_CODE ?? "27";
   const isInterState = sellerStateCode !== buyer_state_code;
 
-  const lineItems = [];
+  const lineItems: Array<{
+    hsn_code: string; taxable_value: number; gst_rate_pct: number;
+    cgst: number; sgst: number; igst: number; cess: number; total_tax: number;
+  }> = [];
 
   for (const item of items) {
     const rates = await service.listHsnTaxRates(

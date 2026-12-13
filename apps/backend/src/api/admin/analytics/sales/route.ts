@@ -9,7 +9,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
   const [orders] = await orderService.listAndCountOrders(
-    { created_at: { $gte: since }, currency_code },
+    { created_at: { $gte: since.toISOString() } } as any,
     { take: 10000, order: { created_at: "ASC" } }
   );
 

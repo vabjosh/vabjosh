@@ -11,7 +11,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(PRICING_RULES_MODULE)
   const tier = await service.updateWholesalePricingTiers({
     id: req.params.id,
-    ...req.body,
+    ...(req.body as any),
   })
   res.json({ wholesale_pricing_tier: tier })
 }

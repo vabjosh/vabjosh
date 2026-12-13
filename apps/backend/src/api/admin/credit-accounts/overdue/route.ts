@@ -10,7 +10,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   );
 
   const now = new Date();
-  const overdue = [];
+  const overdue: any[] = [];
 
   for (const account of accounts) {
     if (Number(account.balance_outstanding) <= 0) continue;

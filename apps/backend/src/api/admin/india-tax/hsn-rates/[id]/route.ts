@@ -9,7 +9,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(INDIA_TAX_MODULE);
-  const rate = await service.updateHsnTaxRates({ id: req.params.id, ...req.body });
+  const rate = await service.updateHsnTaxRates({ id: req.params.id, ...(req.body as any) });
   res.json({ hsn_rate: rate });
 }
 

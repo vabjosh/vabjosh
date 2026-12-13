@@ -15,10 +15,11 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const existing = await trackingService.retrieveShipmentTracking(req.params.id)
   const shipment = await trackingService.updateShipmentTrackings({
     id: req.params.id,
-    ...req.body,
+    ...(req.body as any),
   })
 
-  if (req.body.status && req.body.status !== existing.status) {
+  const body = req.body as any
+  if (body.status && body.status !== existing.status) {
     const statusTitles: Record<string, string> = {
       picked_up: "Shipment picked up",
       in_transit: "Shipment in transit",
@@ -33,16 +34,16 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     await timelineService.createOrderTimelineEvents({
       order_id: existing.order_id,
       event_type:
-        req.body.status === "delivered"
+        body.status === "delivered"
           ? "fulfilment_delivered"
           : "fulfilment_shipped",
-      title: statusTitles[req.body.status] || `Shipment status: ${req.body.status}`,
+      title: statusTitles[body.status] || `Shipment status: ${body.status}`,
       description: `Tracking: ${existing.tracking_number} (${existing.carrier_name})`,
       actor_type: "admin",
       metadata: {
         shipment_id: req.params.id,
         old_status: existing.status,
-        new_status: req.body.status,
+        new_status: body.status,
       },
     })
   }

@@ -25,7 +25,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(BUSINESS_VERIFICATION_MODULE);
 
   const verification = await service.createBusinessVerifications({
-    ...req.body,
+    ...(req.body as any),
     submitted_at: new Date().toISOString(),
   });
 

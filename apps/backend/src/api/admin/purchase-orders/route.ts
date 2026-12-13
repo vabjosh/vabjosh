@@ -25,7 +25,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(PURCHASE_ORDERS_MODULE);
 
-  const { items, ...orderData } = req.body;
+  const { items, ...orderData } = req.body as any;
 
   const order = await service.createPurchaseOrders({
     ...orderData,

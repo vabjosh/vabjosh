@@ -18,6 +18,6 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const cartRulesService = req.scope.resolve(CART_RULES_MODULE)
-  const rule = await cartRulesService.createCartRules(req.body)
+  const rule = await cartRulesService.createCartRules(req.body as any)
   res.status(201).json({ cart_rule: rule })
 }

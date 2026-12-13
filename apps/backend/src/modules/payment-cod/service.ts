@@ -57,7 +57,8 @@ class CodPaymentProviderService extends AbstractPaymentProvider<CodOptions> {
   async initiatePayment(
     input: InitiatePaymentInput
   ): Promise<InitiatePaymentOutput> {
-    const { amount, currency_code, context } = input
+    const { amount: rawAmount, currency_code, context } = input
+    const amount = Number(rawAmount)
 
     if (
       this.options_.allowed_currencies &&

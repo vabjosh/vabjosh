@@ -17,7 +17,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
   const account = await service.updateCreditAccounts({
     id: req.params.id,
-    ...req.body,
+    ...(req.body as any),
   });
 
   res.json({ credit_account: account });

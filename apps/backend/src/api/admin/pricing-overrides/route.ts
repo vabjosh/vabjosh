@@ -25,6 +25,6 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(PRICING_RULES_MODULE)
-  const override = await service.createPricingOverrides(req.body)
+  const override = await service.createPricingOverrides(req.body as any)
   res.status(201).json({ pricing_override: override })
 }

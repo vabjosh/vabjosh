@@ -15,7 +15,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const event = await timelineService.createOrderTimelineEvents({
     order_id: req.params.orderId,
     actor_type: "admin",
-    ...req.body,
+    ...(req.body as any),
   })
   res.status(201).json({ timeline_event: event })
 }

@@ -13,7 +13,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     { take: 1 }
   );
   const [newCustomers, newCount] = await customerService.listAndCountCustomers(
-    { created_at: { $gte: since } },
+    { created_at: { $gte: since.toISOString() } },
     { take: 1 }
   );
 

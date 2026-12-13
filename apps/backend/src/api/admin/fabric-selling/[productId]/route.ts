@@ -30,11 +30,11 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   if (existing.length) {
     config = await service.updateFabricSellingConfigs({
       id: existing[0].id,
-      ...req.body,
+      ...(req.body as any),
     });
   } else {
     config = await service.createFabricSellingConfigs({
-      ...req.body,
+      ...(req.body as any),
       product_id: req.params.productId,
     });
   }

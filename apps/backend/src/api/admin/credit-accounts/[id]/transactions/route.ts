@@ -27,7 +27,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
   const account = await service.retrieveCreditAccount(req.params.id);
 
-  const { type, amount, ...rest } = req.body;
+  const { type, amount, ...rest } = req.body as any;
 
   const transaction = await service.createCreditTransactions({
     credit_account_id: req.params.id,

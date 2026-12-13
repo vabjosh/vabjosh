@@ -35,7 +35,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
   const updated = await service.updatePinServiceabilities({
     id: results[0].id,
-    ...req.body,
+    ...(req.body as any),
   });
 
   res.json({ pincode: updated });

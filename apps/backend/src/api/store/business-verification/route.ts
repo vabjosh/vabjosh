@@ -4,7 +4,7 @@ import { BUSINESS_VERIFICATION_MODULE } from "../../../modules/business-verifica
 import { COMPANY_MODULE } from "../../../modules/company";
 
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
-  const customerId = req.auth_context?.actor_id;
+  const customerId = (req as any).auth_context?.actor_id;
   if (!customerId) {
     throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Authentication required");
   }
@@ -32,12 +32,12 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 }
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
-  const customerId = req.auth_context?.actor_id;
+  const customerId = (req as any).auth_context?.actor_id;
   if (!customerId) {
     throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Authentication required");
   }
 
-  const { company_id, gstin, pan, business_name_on_gst, documents } = req.body;
+  const { company_id, gstin, pan, business_name_on_gst, documents } = req.body as any;
 
   if (!company_id) {
     throw new MedusaError(MedusaError.Types.INVALID_DATA, "company_id is required");

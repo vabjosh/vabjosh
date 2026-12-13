@@ -24,7 +24,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(INVENTORY_MOVEMENTS_MODULE)
 
-  const alert = await service.createLowStockAlerts(req.body)
+  const alert = await service.createLowStockAlerts(req.body as any)
 
   res.status(201).json({ low_stock_alert: alert })
 }

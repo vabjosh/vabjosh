@@ -17,7 +17,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
   const order = await service.updatePurchaseOrders({
     id: req.params.id,
-    ...req.body,
+    ...(req.body as any),
   });
 
   res.json({ purchase_order: order });

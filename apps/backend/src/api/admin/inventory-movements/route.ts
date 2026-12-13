@@ -30,7 +30,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(INVENTORY_MOVEMENTS_MODULE)
 
-  const movement = await service.createInventoryMovements(req.body)
+  const movement = await service.createInventoryMovements(req.body as any)
 
   res.status(201).json({ inventory_movement: movement })
 }

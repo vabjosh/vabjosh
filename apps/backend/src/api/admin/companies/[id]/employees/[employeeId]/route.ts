@@ -39,7 +39,7 @@ export const POST = async (
 ) => {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY);
   const { id, employeeId } = req.params;
-  const { spending_limit, is_admin } = req.body;
+  const { spending_limit, is_admin } = req.body as any;
 
   await updateEmployeesWorkflow.run({
     input: {

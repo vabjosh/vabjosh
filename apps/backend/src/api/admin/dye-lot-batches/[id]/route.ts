@@ -14,7 +14,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
   const batch = await service.updateDyeLotBatches({
     id: req.params.id,
-    ...req.body,
+    ...(req.body as any),
   })
 
   res.json({ dye_lot_batch: batch })

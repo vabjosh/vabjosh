@@ -17,7 +17,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const service = req.scope.resolve(BUSINESS_VERIFICATION_MODULE);
 
-  const { status, reviewer_notes, rejection_reason, ...rest } = req.body;
+  const { status, reviewer_notes, rejection_reason, ...rest } = req.body as any;
 
   const updateData: Record<string, unknown> = {
     id: req.params.id,
@@ -29,7 +29,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
     if (status === "approved" || status === "rejected") {
       updateData.reviewed_at = new Date().toISOString();
-      updateData.reviewer_id = req.auth_context?.actor_id ?? null;
+      updateData.reviewer_id = (req as any).auth_context?.actor_id ?? null;
     }
 
     if (status === "rejected" && rejection_reason) {

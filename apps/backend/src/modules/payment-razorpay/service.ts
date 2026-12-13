@@ -97,12 +97,13 @@ class RazorpayPaymentProviderService extends AbstractPaymentProvider<RazorpayOpt
     return res.json()
   }
 
-  private toSmallestUnit(amount: number, currency: string): number {
+  private toSmallestUnit(amount: number | string, currency: string): number {
+    const num = typeof amount === "string" ? parseFloat(amount) : Number(amount)
     const zeroDec = ["jpy", "krw", "vnd", "clp"]
     if (zeroDec.includes(currency.toLowerCase())) {
-      return Math.round(amount)
+      return Math.round(num)
     }
-    return Math.round(amount * 100)
+    return Math.round(num * 100)
   }
 
   private fromSmallestUnit(amount: number, currency: string): number {
@@ -117,13 +118,14 @@ class RazorpayPaymentProviderService extends AbstractPaymentProvider<RazorpayOpt
     input: InitiatePaymentInput
   ): Promise<InitiatePaymentOutput> {
     const { amount, currency_code, context } = input
+    const ctx = context as Record<string, any> | undefined
 
     const order = await this.razorpayRequest("POST", "/orders", {
-      amount: this.toSmallestUnit(amount, currency_code),
+      amount: this.toSmallestUnit(amount as number, currency_code),
       currency: currency_code.toUpperCase(),
-      receipt: context?.session_id || `receipt_${Date.now()}`,
+      receipt: ctx?.session_id || `receipt_${Date.now()}`,
       notes: {
-        session_id: context?.session_id || "",
+        session_id: ctx?.session_id || "",
       },
     })
 
@@ -213,9 +215,7 @@ class RazorpayPaymentProviderService extends AbstractPaymentProvider<RazorpayOpt
     }
 
     await this.razorpayRequest("POST", `/payments/${paymentId}/capture`, {
-      amount: input.amount
-        ? this.toSmallestUnit(input.amount, payment.currency.toLowerCase())
-        : payment.amount,
+      amount: payment.amount,
       currency: payment.currency,
     })
 
@@ -271,7 +271,7 @@ class RazorpayPaymentProviderService extends AbstractPaymentProvider<RazorpayOpt
 
     await this.razorpayRequest("POST", `/payments/${paymentId}/refund`, {
       amount: this.toSmallestUnit(
-        input.amount,
+        Number(input.amount),
         ((input.data as any)?.currency || "inr").toLowerCase()
       ),
     })

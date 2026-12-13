@@ -14,7 +14,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
   const alert = await service.updateLowStockAlerts({
     id: req.params.id,
-    ...req.body,
+    ...(req.body as any),
   })
 
   res.json({ low_stock_alert: alert })
