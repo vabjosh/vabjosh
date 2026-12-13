@@ -51,6 +51,7 @@ JWT_SECRET=<generate-a-random-string>
 
 ```
 NODE_ENV=production
+NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=<your-publishable-api-key>
 NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://your-backend.up.railway.app
 NEXT_PUBLIC_BASE_URL=https://your-storefront.up.railway.app
 ```

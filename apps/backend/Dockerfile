@@ -5,7 +5,7 @@ WORKDIR /app
 FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/backend/package.json apps/backend/
-RUN pnpm install --frozen-lockfile --filter @b2b-starter/backend
+RUN pnpm install --frozen-lockfile --filter @vabjosh-commerce/backend
 
 FROM base AS builder
 COPY --from=deps /app/node_modules node_modules
