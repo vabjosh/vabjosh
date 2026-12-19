@@ -29,69 +29,74 @@ const Hero = () => {
   }, [])
 
   return (
-    <div className="h-[85vh] w-full border-b border-ui-border-base relative overflow-hidden bg-neutral-900">
-      {heroImages.map((image, index) => (
-        <div
-          key={image.src}
-          className="absolute inset-0 transition-opacity duration-1000"
-          style={{ opacity: index === currentImage ? 1 : 0 }}
-        >
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            className="object-cover object-top"
-            quality={90}
-            priority={index === 0}
-          />
-        </div>
-      ))}
+    <div className="w-full border-b border-ui-border-base bg-neutral-900">
+      <div className="flex flex-col small:flex-row min-h-[500px] small:h-[70vh] max-h-[700px]">
+        <div className="flex-1 flex flex-col justify-center px-8 small:px-16 py-12 small:py-0 order-2 small:order-1">
+          <p className="text-amber-400 text-xs uppercase tracking-[0.3em] font-medium mb-4">
+            Handcrafted with Heritage
+          </p>
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent z-[1]" />
+          <Heading
+            level="h1"
+            className="text-3xl small:text-5xl leading-tight text-white font-light mb-4"
+          >
+            The Art of Indian Textiles
+          </Heading>
 
-      <div className="absolute inset-0 z-[2] flex flex-col justify-end items-start p-8 small:p-16 pb-16 small:pb-24 gap-5">
-        <p className="text-amber-300 text-xs small:text-sm uppercase tracking-[0.3em] font-medium">
-          Handcrafted with Heritage
-        </p>
+          <p className="text-white/70 font-light text-sm small:text-base max-w-md leading-relaxed mb-6">
+            Discover sarees, fabrics, and apparel woven with centuries of tradition.
+            From handloom to haute couture.
+          </p>
 
-        <Heading
-          level="h1"
-          className="text-4xl small:text-6xl leading-tight text-white font-light max-w-2xl"
-        >
-          The Art of Indian Textiles
-        </Heading>
+          <div className="flex gap-3 mb-6">
+            <a href="/in/store">
+              <Button variant="primary" className="rounded-full text-sm px-6 py-2">
+                Shop Collection
+              </Button>
+            </a>
+            <a href="/in/store?category=wholesale">
+              <Button variant="secondary" className="rounded-full text-sm px-6 py-2 text-white border-white/30 hover:bg-white/10">
+                Wholesale
+              </Button>
+            </a>
+          </div>
 
-        <p className="text-white/80 font-light text-base small:text-lg max-w-xl leading-relaxed">
-          Discover sarees, fabrics, and apparel woven with centuries of tradition.
-          From handloom to haute couture.
-        </p>
-
-        <div className="flex gap-3 mt-2">
-          <a href="/in/store">
-            <Button variant="primary" className="rounded-full px-8">
-              Shop Collection
-            </Button>
-          </a>
-          <a href="/in/store?category=wholesale">
-            <Button variant="secondary" className="rounded-full px-8 text-white border-white/40 hover:bg-white/10">
-              Wholesale Inquiry
-            </Button>
-          </a>
+          <div className="flex gap-1.5">
+            {heroImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentImage(index)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  index === currentImage
+                    ? "bg-amber-400 w-5"
+                    : "bg-white/30 w-1.5 hover:bg-white/50"
+                }`}
+                aria-label={`Show image ${index + 1}`}
+              />
+            ))}
+          </div>
         </div>
 
-        <div className="flex gap-2 mt-4">
-          {heroImages.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentImage(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                index === currentImage
-                  ? "bg-amber-400 w-6"
-                  : "bg-white/40 hover:bg-white/60"
-              }`}
-              aria-label={`Show image ${index + 1}`}
-            />
+        <div className="relative w-full small:w-[45%] h-[350px] small:h-auto order-1 small:order-2 overflow-hidden">
+          {heroImages.map((image, index) => (
+            <div
+              key={image.src}
+              className="absolute inset-0 transition-opacity duration-1000"
+              style={{ opacity: index === currentImage ? 1 : 0 }}
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                className="object-cover object-top"
+                quality={80}
+                sizes="(max-width: 768px) 100vw, 45vw"
+                priority={index === 0}
+              />
+            </div>
           ))}
+          <div className="absolute inset-0 bg-gradient-to-r from-neutral-900 via-transparent to-transparent hidden small:block" />
+          <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-transparent small:hidden" />
         </div>
       </div>
     </div>
