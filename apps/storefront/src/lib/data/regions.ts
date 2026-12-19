@@ -59,7 +59,7 @@ export const getRegion = async (
 
     const region = countryCode
       ? regionMap.get(countryCode)
-      : regionMap.get("us")
+      : regionMap.get("in")
 
     return region ?? null
   } catch (e: any) {
