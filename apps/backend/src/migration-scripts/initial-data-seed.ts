@@ -83,14 +83,6 @@ export default async function initial_data_seed({
               currency_code: "inr",
               is_default: true,
             },
-            {
-              currency_code: "usd",
-              is_default: false,
-            },
-            {
-              currency_code: "eur",
-              is_default: false,
-            },
           ],
           default_sales_channel_id: defaultSalesChannel.id,
         },
@@ -103,8 +95,8 @@ export default async function initial_data_seed({
     input: {
       regions: [
         {
-          name: "Europe",
-          currency_code: "eur",
+          name: "India",
+          currency_code: "inr",
           countries,
           payment_providers: ["pp_system_default"],
           metadata: DEFAULT_REGION_STORE_POLICIES,
@@ -230,16 +222,12 @@ export default async function initial_data_seed({
         },
         prices: [
           {
-            currency_code: "usd",
-            amount: 10,
-          },
-          {
-            currency_code: "eur",
-            amount: 10,
+            currency_code: "inr",
+            amount: 99,
           },
           {
             region_id: region.id,
-            amount: 10,
+            amount: 99,
           },
         ],
         rules: [
@@ -268,16 +256,12 @@ export default async function initial_data_seed({
         },
         prices: [
           {
-            currency_code: "usd",
-            amount: 10,
-          },
-          {
-            currency_code: "eur",
-            amount: 10,
+            currency_code: "inr",
+            amount: 199,
           },
           {
             region_id: region.id,
-            amount: 10,
+            amount: 199,
           },
         ],
         rules: [
@@ -418,14 +402,6 @@ export default async function initial_data_seed({
                   amount: 12999,
                   currency_code: "inr",
                 },
-                {
-                  amount: 155,
-                  currency_code: "usd",
-                },
-                {
-                  amount: 145,
-                  currency_code: "eur",
-                },
               ],
             },
           ],
@@ -485,14 +461,6 @@ export default async function initial_data_seed({
                 {
                   amount: 8999,
                   currency_code: "inr",
-                },
-                {
-                  amount: 109,
-                  currency_code: "usd",
-                },
-                {
-                  amount: 99,
-                  currency_code: "eur",
                 },
               ],
             },
@@ -554,14 +522,6 @@ export default async function initial_data_seed({
                   amount: 15999,
                   currency_code: "inr",
                 },
-                {
-                  amount: 192,
-                  currency_code: "usd",
-                },
-                {
-                  amount: 179,
-                  currency_code: "eur",
-                },
               ],
             },
           ],
@@ -620,14 +580,6 @@ export default async function initial_data_seed({
                 {
                   amount: 6999,
                   currency_code: "inr",
-                },
-                {
-                  amount: 85,
-                  currency_code: "usd",
-                },
-                {
-                  amount: 79,
-                  currency_code: "eur",
                 },
               ],
             },
@@ -690,14 +642,6 @@ export default async function initial_data_seed({
                   amount: 11999,
                   currency_code: "inr",
                 },
-                {
-                  amount: 145,
-                  currency_code: "usd",
-                },
-                {
-                  amount: 135,
-                  currency_code: "eur",
-                },
               ],
             },
             {
@@ -712,14 +656,6 @@ export default async function initial_data_seed({
                 {
                   amount: 4999,
                   currency_code: "inr",
-                },
-                {
-                  amount: 60,
-                  currency_code: "usd",
-                },
-                {
-                  amount: 55,
-                  currency_code: "eur",
                 },
               ],
             },
