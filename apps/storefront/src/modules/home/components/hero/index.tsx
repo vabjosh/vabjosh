@@ -48,7 +48,7 @@ const Hero = () => {
         </div>
 
         <p className="text-amber-800 text-[10px] small:text-xs uppercase tracking-[0.4em] font-medium mb-3" style={{ fontFamily: "serif" }}>
-          &#x0924;&#x0928;&#x094D;&#x0924;&#x0941; &middot; Handwoven Heritage
+          &#x0924;&#x0928;&#x094D;&#x0924;&#x0941; &middot; by Ladachi Silk
         </p>
 
         <Heading

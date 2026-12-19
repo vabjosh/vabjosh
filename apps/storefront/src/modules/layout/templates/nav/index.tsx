@@ -23,7 +23,7 @@ export async function NavigationHeader({
             >
               <span className="small:text-base text-sm font-medium flex items-center">
                 <LogoIcon className="inline mr-2" />
-                Tantu
+                Tantu <span className="text-xs font-normal text-neutral-400 ml-1 hidden small:inline">by Ladachi Silk</span>
               </span>
             </LocalizedClientLink>
 
