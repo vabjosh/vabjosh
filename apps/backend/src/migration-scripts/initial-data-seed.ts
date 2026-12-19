@@ -34,7 +34,7 @@ export default async function initial_data_seed({
     ModuleRegistrationName.FULFILLMENT
   );
 
-  const countries = ["gb", "de", "dk", "se", "fr", "es", "it"];
+  const countries = ["gb", "de", "dk", "se", "fr", "es", "it", "in"];
 
   logger.info("Seeding store data...");
   const {
@@ -77,14 +77,18 @@ export default async function initial_data_seed({
     input: {
       stores: [
         {
-          name: "Default Store",
+          name: "Tantu by Ladachi Silk",
           supported_currencies: [
             {
-              currency_code: "eur",
+              currency_code: "inr",
               is_default: true,
             },
             {
               currency_code: "usd",
+              is_default: false,
+            },
+            {
+              currency_code: "eur",
               is_default: false,
             },
           ],
@@ -321,19 +325,19 @@ export default async function initial_data_seed({
     input: {
       product_categories: [
         {
-          name: "Laptops",
+          name: "Sarees",
           is_active: true,
         },
         {
-          name: "Accessories",
+          name: "Silk Sarees",
           is_active: true,
         },
         {
-          name: "Phones",
+          name: "Festive Collection",
           is_active: true,
         },
         {
-          name: "Monitors",
+          name: "Bridal Collection",
           is_active: true,
         },
       ],
@@ -346,23 +350,18 @@ export default async function initial_data_seed({
     input: {
       product_options: [
         {
-          title: "Storage",
-          values: ["256 GB", "512 GB"],
-        },
-        {
-          title: "Memory",
-          values: ["256 GB", "512 GB"],
+          title: "Fabric",
+          values: ["Pure Silk", "Art Silk", "Cotton Silk"],
         },
         {
           title: "Color",
-          values: ["Blue", "Red", "Black", "White", "Purple"],
+          values: ["Royal Blue", "Maroon", "Black", "Teal", "Gold"],
         },
       ],
     },
   });
 
-  const storageOption = productOptions.find((o) => o.title === "Storage")!;
-  const memoryOption = productOptions.find((o) => o.title === "Memory")!;
+  const fabricOption = productOptions.find((o) => o.title === "Fabric")!;
   const colorOption = productOptions.find((o) => o.title === "Color")!;
 
   const valueId = (
@@ -370,83 +369,62 @@ export default async function initial_data_seed({
     value: string
   ): string => option.values!.find((v) => v.value === value)!.id;
 
+  const storefrontUrl = process.env.STOREFRONT_URL || "http://localhost:8000";
+
   await createProductsWorkflow(container).run({
     input: {
       products: [
         {
-          title:
-            '16" Ultra-Slim AI Laptop | 3K OLED | 1.1cm Thin | 6-Speaker Audio',
+          title: "Royal Peacock Zari Silk Saree | Gold Embroidery | Handcrafted",
           collection_id: collection.id,
           category_ids: [
-            categoryResult.find((cat) => cat.name === "Laptops")?.id!,
+            categoryResult.find((cat) => cat.name === "Silk Sarees")?.id!,
+            categoryResult.find((cat) => cat.name === "Festive Collection")?.id!,
           ],
           description:
-            "This ultra-thin 16-inch laptop is a sophisticated, high-performance machine for the new era of artificial intelligence. It has been completely redesigned from the inside out. The cabinet features an exquisite new ceramic-aluminum composite material in a range of nature-inspired colors. This material provides durability while completing the ultra-slim design and resisting the test of time. This innovative computer utilizes the latest AI-enhanced processor with quiet ambient cooling. It's designed to enrich your lifestyle on the go with an astonishingly thin 1.1cm chassis that houses an advanced 16-inch 3K OLED display and immersive six-speaker audio.",
-          weight: 400,
+            "An exquisite royal blue pure silk saree adorned with intricate gold zari peacock embroidery. The pallu features a magnificent peacock motif surrounded by delicate floral scrollwork, while the border showcases traditional gold zari weaving. Each piece is handcrafted by master artisans, making it perfect for weddings, festive celebrations, and grand occasions. Saree length: 5.5 metres with 0.8 metre blouse piece.",
+          weight: 800,
           status: ProductStatus.PUBLISHED,
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/laptop-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/laptop-side.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/laptop-top.png",
+              url: `${storefrontUrl}/products/peacock-zari-silk-saree.jpg`,
             },
           ],
           options: [
             {
-              id: storageOption.id,
+              id: fabricOption.id,
               value_ids: [
-                valueId(storageOption, "256 GB"),
-                valueId(storageOption, "512 GB"),
+                valueId(fabricOption, "Pure Silk"),
               ],
             },
             {
               id: colorOption.id,
               value_ids: [
-                valueId(colorOption, "Blue"),
-                valueId(colorOption, "Red"),
+                valueId(colorOption, "Royal Blue"),
               ],
             },
           ],
           variants: [
             {
-              title: "256 GB / Blue",
-              sku: "256-BLUE",
+              title: "Pure Silk / Royal Blue",
+              sku: "SAREE-PEACOCK-BLUE",
               options: {
-                Storage: "256 GB",
-                Color: "Blue",
+                Fabric: "Pure Silk",
+                Color: "Royal Blue",
               },
               manage_inventory: false,
               prices: [
                 {
-                  amount: 1299,
-                  currency_code: "eur",
+                  amount: 12999,
+                  currency_code: "inr",
                 },
                 {
-                  amount: 1299,
+                  amount: 155,
                   currency_code: "usd",
                 },
-              ],
-            },
-            {
-              title: "512 GB / Red",
-              sku: "512-RED",
-              options: {
-                Storage: "512 GB",
-                Color: "Red",
-              },
-              manage_inventory: false,
-              prices: [
                 {
-                  amount: 1259,
+                  amount: 145,
                   currency_code: "eur",
-                },
-                {
-                  amount: 1259,
-                  currency_code: "usd",
                 },
               ],
             },
@@ -465,395 +443,124 @@ export default async function initial_data_seed({
     input: {
       products: [
         {
-          title: "1080p HD Pro Webcam | Superior Video | Privacy enabled",
-          category_ids: [
-            categoryResult.find((cat) => cat.name === "Accessories")?.id!,
-          ],
-          description:
-            "High-quality 1080p HD webcam that elevates your work environment with superior video and audio that outperforms standard laptop cameras. Achieve top-tier video collaboration at a cost-effective price point, ideal for widespread deployment across your organization.",
-          weight: 400,
-          status: ProductStatus.PUBLISHED,
-          images: [
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/camera-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/camera-side.png",
-            },
-          ],
-          options: [
-            {
-              id: colorOption.id,
-              value_ids: [
-                valueId(colorOption, "Black"),
-                valueId(colorOption, "White"),
-              ],
-            },
-          ],
-          variants: [
-            {
-              title: "Webcam Black",
-              sku: "WEBCAM-BLACK",
-              options: {
-                Color: "Black",
-              },
-              manage_inventory: false,
-              prices: [
-                {
-                  amount: 59,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 59,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "Webcam White",
-              sku: "WEBCAM-WHITE",
-              options: {
-                Color: "White",
-              },
-              manage_inventory: false,
-              prices: [
-                {
-                  amount: 65,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 65,
-                  currency_code: "usd",
-                },
-              ],
-            },
-          ],
-          sales_channels: [
-            {
-              id: defaultSalesChannel.id,
-            },
-          ],
-        },
-      ],
-    },
-  });
-
-  await createProductsWorkflow(container).run({
-    input: {
-      products: [
-        {
-          title: `6.5" Ultra HD Smartphone | 3x Impact-Resistant Screen`,
+          title: "Heritage Maroon Silk Saree | Black Pallu | Floral Border",
           collection_id: collection.id,
           category_ids: [
-            categoryResult.find((cat) => cat.name === "Phones")?.id!,
+            categoryResult.find((cat) => cat.name === "Sarees")?.id!,
+            categoryResult.find((cat) => cat.name === "Bridal Collection")?.id!,
           ],
           description:
-            'This premium smartphone is crafted from durable and lightweight aerospace-grade aluminum, featuring an expansive 6.5" Ultra-High Definition AMOLED display. It boasts exceptional durability with a cutting-edge nanocrystal glass front, offering three times the impact resistance of standard smartphone screens. The device combines sleek design with robust protection, setting a new standard for smartphone resilience and visual excellence. Copy',
-          weight: 400,
+            "A stunning deep maroon silk saree with a dramatic black pallu featuring traditional floral border embroidery in rich crimson thread. The elegant two-tone design transitions seamlessly from maroon to black, creating a regal silhouette. The intricate border work showcases heritage craftsmanship passed down through generations. Perfect for evening events, wedding receptions, and formal gatherings. Saree length: 5.5 metres with 0.8 metre blouse piece.",
+          weight: 750,
           status: ProductStatus.PUBLISHED,
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/phone-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/phone-side.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/phone-bottom.png",
+              url: `${storefrontUrl}/products/heritage-maroon-silk-saree.jpg`,
             },
           ],
           options: [
             {
-              id: memoryOption.id,
+              id: fabricOption.id,
               value_ids: [
-                valueId(memoryOption, "256 GB"),
-                valueId(memoryOption, "512 GB"),
+                valueId(fabricOption, "Pure Silk"),
               ],
             },
             {
               id: colorOption.id,
               value_ids: [
-                valueId(colorOption, "Purple"),
-                valueId(colorOption, "Red"),
+                valueId(colorOption, "Maroon"),
               ],
             },
           ],
           variants: [
             {
-              title: "256 GB Purple",
-              sku: "PHONE-256-PURPLE",
+              title: "Pure Silk / Maroon",
+              sku: "SAREE-HERITAGE-MAROON",
               options: {
-                Memory: "256 GB",
-                Color: "Purple",
+                Fabric: "Pure Silk",
+                Color: "Maroon",
               },
               manage_inventory: false,
               prices: [
                 {
-                  amount: 999,
-                  currency_code: "eur",
+                  amount: 8999,
+                  currency_code: "inr",
                 },
                 {
-                  amount: 999,
+                  amount: 109,
                   currency_code: "usd",
                 },
-              ],
-            },
-            {
-              title: "256 GB Red",
-              sku: "PHONE-256-RED",
-              options: {
-                Memory: "256 GB",
-                Color: "Red",
-              },
-              manage_inventory: false,
-              prices: [
-                {
-                  amount: 959,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 959,
-                  currency_code: "usd",
-                },
-              ],
-            },
-          ],
-          sales_channels: [
-            {
-              id: defaultSalesChannel.id,
-            },
-          ],
-        },
-      ],
-    },
-  });
-
-  await createProductsWorkflow(container).run({
-    input: {
-      products: [
-        {
-          title: `34" QD-OLED Curved Gaming Monitor | Ultra-Wide | Infinite Contrast | 175Hz`,
-          collection_id: collection.id,
-          category_ids: [
-            categoryResult.find((cat) => cat.name === "Monitors")?.id!,
-          ],
-          description:
-            "Experience the pinnacle of display technology with this 34-inch curved monitor. By merging OLED panels and Quantum Dot technology, this QD-OLED screen delivers exceptional contrast, deep blacks, unlimited viewing angles, and vivid colors. The curved design provides an immersive experience, allowing you to enjoy the best of both worlds in one cutting-edge display. This innovative monitor represents the ultimate fusion of visual performance and immersive design.",
-          weight: 400,
-          status: ProductStatus.PUBLISHED,
-          images: [
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/screen-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/screen-side.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/screen-top.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/screen-back.png",
-            },
-          ],
-          options: [
-            {
-              id: colorOption.id,
-              value_ids: [
-                valueId(colorOption, "White"),
-                valueId(colorOption, "Black"),
-              ],
-            },
-          ],
-          variants: [
-            {
-              title: "ACME Monitor 4k White",
-              sku: "ACME-MONITOR-WHITE",
-              options: {
-                Color: "White",
-              },
-              manage_inventory: false,
-              prices: [
-                {
-                  amount: 599,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 599,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "ACME Monitor 4k White",
-              sku: "ACME-MONITOR-BLACK",
-              options: {
-                Color: "Black",
-              },
-              manage_inventory: false,
-              prices: [
-                {
-                  amount: 599,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 599,
-                  currency_code: "usd",
-                },
-              ],
-            },
-          ],
-          sales_channels: [
-            {
-              id: defaultSalesChannel.id,
-            },
-          ],
-        },
-      ],
-    },
-  });
-
-  await createProductsWorkflow(container).run({
-    input: {
-      products: [
-        {
-          title: "Hi-Fi Gaming Headset | Pro-Grade DAC | Hi-Res Certified",
-          collection_id: collection.id,
-          category_ids: [
-            categoryResult.find((cat) => cat.name === "Accessories")?.id!,
-          ],
-          description: `Experience studio-quality audio with this advanced acoustic system, which pairs premium hardware with high-fidelity sound and innovative audio software for an immersive listening experience. The integrated digital-to-analog converter (DAC) enhances the audio setup with high-resolution certification and a built-in amplifier, delivering exceptional sound clarity and depth. This comprehensive audio solution brings professional-grade sound to your personal environment, whether for gaming, music production, or general entertainment.`,
-          weight: 400,
-          status: ProductStatus.PUBLISHED,
-          images: [
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/headphone-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/headphone-side.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/headphone-top.png",
-            },
-          ],
-          options: [
-            {
-              id: colorOption.id,
-              value_ids: [
-                valueId(colorOption, "Black"),
-                valueId(colorOption, "White"),
-              ],
-            },
-          ],
-          variants: [
-            {
-              title: "Headphone Black",
-              sku: "HEADPHONE-BLACK",
-              options: {
-                Color: "Black",
-              },
-              manage_inventory: false,
-              prices: [
-                {
-                  amount: 149,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 149,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "Headphone White",
-              sku: "HEADPHONE-WHITE",
-              options: {
-                Color: "White",
-              },
-              manage_inventory: false,
-              prices: [
-                {
-                  amount: 149,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 149,
-                  currency_code: "usd",
-                },
-              ],
-            },
-          ],
-          sales_channels: [
-            {
-              id: defaultSalesChannel.id,
-            },
-          ],
-        },
-      ],
-    },
-  });
-
-  await createProductsWorkflow(container).run({
-    input: {
-      products: [
-        {
-          title: "Wireless Keyboard | Touch ID | Numeric Keypad",
-          category_ids: [
-            categoryResult.find((cat) => cat.name === "Accessories")?.id!,
-          ],
-          description: `This wireless keyboard offers a comfortable typing experience with a numeric keypad and Touch ID. It features navigation buttons, full-sized arrow keys, and is ideal for spreadsheets and gaming. The rechargeable battery lasts about a month. It pairs automatically with compatible computers and includes a USB-C to Lightning cable for charging and pairing.`,
-          weight: 400,
-          status: ProductStatus.PUBLISHED,
-          images: [
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/keyboard-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/keyboard-side.png",
-            },
-          ],
-          options: [
-            {
-              id: colorOption.id,
-              value_ids: [
-                valueId(colorOption, "Black"),
-                valueId(colorOption, "White"),
-              ],
-            },
-          ],
-          variants: [
-            {
-              title: "Keyboard Black",
-              sku: "KEYBOARD-BLACK",
-              options: {
-                Color: "Black",
-              },
-              manage_inventory: false,
-              prices: [
                 {
                   amount: 99,
                   currency_code: "eur",
                 },
-                {
-                  amount: 99,
-                  currency_code: "usd",
-                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel.id,
+            },
+          ],
+        },
+      ],
+    },
+  });
+
+  await createProductsWorkflow(container).run({
+    input: {
+      products: [
+        {
+          title: "Classic Kanjeevaram Silk Saree | Gold Pallu | Temple Border",
+          collection_id: collection.id,
+          category_ids: [
+            categoryResult.find((cat) => cat.name === "Silk Sarees")?.id!,
+            categoryResult.find((cat) => cat.name === "Bridal Collection")?.id!,
+          ],
+          description:
+            "A timeless black Kanjeevaram silk saree featuring a resplendent gold zari pallu and traditional temple border. Woven on handlooms in the Kanchipuram tradition, this saree showcases the distinctive contrast weave technique with gold butta motifs scattered across the body. The heavy gold pallu with geometric patterns and the classic temple border make this an heirloom piece. Ideal for weddings, pujas, and auspicious ceremonies. Saree length: 5.5 metres with 0.8 metre blouse piece.",
+          weight: 900,
+          status: ProductStatus.PUBLISHED,
+          images: [
+            {
+              url: `${storefrontUrl}/products/kanjeevaram-gold-silk-saree.jpg`,
+            },
+          ],
+          options: [
+            {
+              id: fabricOption.id,
+              value_ids: [
+                valueId(fabricOption, "Pure Silk"),
               ],
             },
             {
-              title: "Keyboard White",
-              sku: "KEYBOARD-WHITE",
+              id: colorOption.id,
+              value_ids: [
+                valueId(colorOption, "Black"),
+              ],
+            },
+          ],
+          variants: [
+            {
+              title: "Pure Silk / Black",
+              sku: "SAREE-KANJEE-BLACK",
               options: {
-                Color: "White",
+                Fabric: "Pure Silk",
+                Color: "Black",
               },
               manage_inventory: false,
               prices: [
                 {
-                  amount: 99,
-                  currency_code: "eur",
+                  amount: 15999,
+                  currency_code: "inr",
                 },
                 {
-                  amount: 99,
+                  amount: 192,
                   currency_code: "usd",
+                },
+                {
+                  amount: 179,
+                  currency_code: "eur",
                 },
               ],
             },
@@ -872,64 +579,55 @@ export default async function initial_data_seed({
     input: {
       products: [
         {
-          title: "Wireless Rechargeable Mouse | Multi-Touch Surface",
+          title: "Bandhani Festive Saree | Traditional Tie-Dye | Mirror Work",
           category_ids: [
-            categoryResult.find((cat) => cat.name === "Accessories")?.id!,
+            categoryResult.find((cat) => cat.name === "Sarees")?.id!,
+            categoryResult.find((cat) => cat.name === "Festive Collection")?.id!,
           ],
-          description: `This wireless keyboard offers a comfortable typing experience with a numeric keypad and Touch ID. It features navigation buttons, full-sized arrow keys, and is ideal for spreadsheets and gaming. The rechargeable battery lasts about a month. It pairs automatically with compatible computers and includes a USB-C to Lightning cable for charging and pairing.`,
-          weight: 400,
+          description:
+            "A vibrant teal Bandhani saree featuring the ancient tie-and-dye technique from Gujarat and Rajasthan. The intricate dot patterns are hand-tied to create beautiful geometric and floral motifs across the body. Finished with a contrasting border featuring traditional mirror work and embroidered detailing. This lightweight saree is perfect for Navratri, Diwali, and festive celebrations. Saree length: 5.5 metres with 0.8 metre blouse piece.",
+          weight: 500,
           status: ProductStatus.PUBLISHED,
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/mouse-top.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/mouse-front.png",
+              url: `${storefrontUrl}/products/bandhani-teal-saree.jpg`,
             },
           ],
           options: [
             {
+              id: fabricOption.id,
+              value_ids: [
+                valueId(fabricOption, "Cotton Silk"),
+              ],
+            },
+            {
               id: colorOption.id,
               value_ids: [
-                valueId(colorOption, "Black"),
-                valueId(colorOption, "White"),
+                valueId(colorOption, "Teal"),
               ],
             },
           ],
           variants: [
             {
-              title: "Mouse Black",
-              sku: "MOUSE-BLACK",
+              title: "Cotton Silk / Teal",
+              sku: "SAREE-BANDHANI-TEAL",
               options: {
-                Color: "Black",
+                Fabric: "Cotton Silk",
+                Color: "Teal",
               },
               manage_inventory: false,
               prices: [
                 {
-                  amount: 79,
-                  currency_code: "eur",
+                  amount: 6999,
+                  currency_code: "inr",
                 },
                 {
-                  amount: 79,
+                  amount: 85,
                   currency_code: "usd",
                 },
-              ],
-            },
-            {
-              title: "Mouse White",
-              sku: "MOUSE-WHITE",
-              options: {
-                Color: "White",
-              },
-              manage_inventory: false,
-              prices: [
                 {
                   amount: 79,
                   currency_code: "eur",
-                },
-                {
-                  amount: 79,
-                  currency_code: "usd",
                 },
               ],
             },
@@ -948,64 +646,80 @@ export default async function initial_data_seed({
     input: {
       products: [
         {
-          title: "Conference Speaker | High-Performance | Budget-Friendly",
+          title: "Kalamkari Bloom Silk Saree | Hand-Painted Florals | Artisan Craft",
+          collection_id: collection.id,
           category_ids: [
-            categoryResult.find((cat) => cat.name === "Accessories")?.id!,
+            categoryResult.find((cat) => cat.name === "Silk Sarees")?.id!,
+            categoryResult.find((cat) => cat.name === "Festive Collection")?.id!,
           ],
-          description: `This compact, powerful conference speaker offers exceptional, high-performance features at a surprisingly affordable price. Packed with advanced productivity-enhancing technology, it delivers premium functionality without the premium price tag. Experience better meetings and improved communication, regardless of where your team members are calling from.`,
-          weight: 400,
+          description:
+            "A luxurious teal silk saree showcasing the ancient Kalamkari art form with large hand-painted floral motifs in pink, cream, and gold tones. Each bloom is individually painted using natural dyes and traditional brush techniques from Machilipatnam and Srikalahasti. The rich teal base provides a stunning canvas for the organic floral patterns that flow across the drape. A masterpiece of Indian textile artistry, perfect for art exhibitions, cultural events, and elegant gatherings. Saree length: 5.5 metres with 0.8 metre blouse piece.",
+          weight: 700,
           status: ProductStatus.PUBLISHED,
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/speaker-top.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/speaker-front.png",
+              url: `${storefrontUrl}/products/kalamkari-bloom-silk-saree.jpg`,
             },
           ],
           options: [
             {
+              id: fabricOption.id,
+              value_ids: [
+                valueId(fabricOption, "Pure Silk"),
+                valueId(fabricOption, "Art Silk"),
+              ],
+            },
+            {
               id: colorOption.id,
               value_ids: [
-                valueId(colorOption, "Black"),
-                valueId(colorOption, "White"),
+                valueId(colorOption, "Teal"),
               ],
             },
           ],
           variants: [
             {
-              title: "Speaker Black",
-              sku: "SPEAKER-BLACK",
+              title: "Pure Silk / Teal",
+              sku: "SAREE-KALAMKARI-SILK",
               options: {
-                Color: "Black",
+                Fabric: "Pure Silk",
+                Color: "Teal",
               },
               manage_inventory: false,
               prices: [
                 {
-                  amount: 79,
-                  currency_code: "eur",
+                  amount: 11999,
+                  currency_code: "inr",
                 },
                 {
-                  amount: 79,
+                  amount: 145,
                   currency_code: "usd",
+                },
+                {
+                  amount: 135,
+                  currency_code: "eur",
                 },
               ],
             },
             {
-              title: "Speaker White",
-              sku: "SPEAKER-WHITE",
+              title: "Art Silk / Teal",
+              sku: "SAREE-KALAMKARI-ART",
               options: {
-                Color: "White",
+                Fabric: "Art Silk",
+                Color: "Teal",
               },
               manage_inventory: false,
               prices: [
+                {
+                  amount: 4999,
+                  currency_code: "inr",
+                },
+                {
+                  amount: 60,
+                  currency_code: "usd",
+                },
                 {
                   amount: 55,
                   currency_code: "eur",
-                },
-                {
-                  amount: 55,
-                  currency_code: "usd",
                 },
               ],
             },
