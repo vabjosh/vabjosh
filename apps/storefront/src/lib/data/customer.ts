@@ -177,6 +177,23 @@ export async function login(_currentState: unknown, formData: FormData) {
   }
 }
 
+export async function setGoogleAuthToken(token: string) {
+  setAuthToken(token)
+
+  const [customerCacheTag, productsCacheTag, cartsCacheTag] =
+    await Promise.all([
+      getCacheTag("customers"),
+      getCacheTag("products"),
+      getCacheTag("carts"),
+    ])
+
+  revalidateTag(customerCacheTag, { expire: 0 })
+  revalidateTag(productsCacheTag, { expire: 0 })
+  revalidateTag(cartsCacheTag, { expire: 0 })
+
+  await transferCart()
+}
+
 export async function signout(countryCode: string, customerId: string) {
   await sdk.auth.logout()
   removeAuthToken()

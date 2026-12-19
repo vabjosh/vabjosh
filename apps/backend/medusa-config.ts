@@ -177,6 +177,30 @@ module.exports = defineConfig({
         ],
       },
     },
+    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? {
+          [Modules.AUTH]: {
+            resolve: "@medusajs/medusa/auth",
+            options: {
+              providers: [
+                {
+                  resolve: "@medusajs/medusa/auth-emailpass",
+                  id: "emailpass",
+                },
+                {
+                  resolve: "@medusajs/medusa/auth-google",
+                  id: "google",
+                  options: {
+                    clientId: process.env.GOOGLE_CLIENT_ID,
+                    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+                    callbackUrl: process.env.GOOGLE_CALLBACK_URL || "http://localhost:9000/auth/callback/google",
+                  },
+                },
+              ],
+            },
+          },
+        }
+      : {}),
     ...(redisUrl
       ? {
           [Modules.CACHE]: {
