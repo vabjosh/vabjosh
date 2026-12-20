@@ -1,86 +1,141 @@
-# Deployment Guide — Railway
+# Deployment Guide — Tantu by Ladachi Silk
 
-## Prerequisites
+Three free-tier services:
 
-- GitHub account connected to Railway
-- Railway account at https://railway.com
+| Service | Purpose | Free tier |
+|---------|---------|-----------|
+| **Neon** | PostgreSQL database | 0.5 GB storage, always free |
+| **Railway** | Medusa backend (Node.js) | $5 free credit/month |
+| **Vercel** | Next.js storefront | Hobby plan, free |
 
-## Steps
+---
 
-### 1. Create a new project
+## Step 1: Create Neon Database
 
-- Go to https://railway.com/new
-- Click "Deploy from GitHub Repo"
-- Select `vabjosh/vabjosh`
+1. Go to [neon.tech](https://neon.tech) and sign up (use Google/GitHub)
+2. Click **Create Project**
+   - Project name: `tantu`
+   - Region: pick the closest to your users (e.g. **Asia Pacific (Singapore)**)
+3. Copy the **connection string** — it looks like:
+   ```
+   postgresql://neondb_owner:AbCdEf123@ep-cool-name-123456.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+   ```
+4. Keep this tab open — you need this URL for Railway
 
-### 2. Add PostgreSQL
+---
 
-- In your project, click "New" → "Database" → "PostgreSQL"
-- Railway auto-provisions it and sets `DATABASE_URL`
+## Step 2: Deploy Backend on Railway
 
-### 3. Add Redis
+1. Go to [railway.app](https://railway.app) and sign up with GitHub
+2. Click **New Project** → **Deploy from GitHub repo**
+3. Select `vabjosh/vabjosh`
+4. Go to the service **Settings**:
+   - Dockerfile Path: `apps/backend/Dockerfile`
+   - Root directory: `/`
+5. Go to **Variables** tab and add:
 
-- Click "New" → "Database" → "Redis"
-- Railway auto-provisions it and sets `REDIS_URL`
+   | Variable | Value |
+   |----------|-------|
+   | `DATABASE_URL` | *(paste Neon connection string from Step 1)* |
+   | `JWT_SECRET` | *(generate one — see below)* |
+   | `COOKIE_SECRET` | *(generate one — see below)* |
+   | `STORE_CORS` | `https://your-storefront.vercel.app` *(update after Vercel deploy)* |
+   | `ADMIN_CORS` | `https://your-railway-url.up.railway.app` |
+   | `AUTH_CORS` | `https://your-storefront.vercel.app,https://your-railway-url.up.railway.app` |
 
-### 4. Configure the Backend service
+6. Click **Deploy**
+7. Once deployed, copy the public URL (Settings → Networking → Public URL)
 
-- Click on your deployed service → "Settings"
-- Set **Root Directory** to `/` (repo root, since Dockerfile uses full context)
-- Set **Dockerfile Path** to `apps/backend/Dockerfile`
-- Under "Variables", add:
+### Generate Secrets
 
-```
-NODE_ENV=production
-MEDUSA_ADMIN_ONBOARDING_TYPE=default
-STORE_CORS=https://your-storefront.up.railway.app
-ADMIN_CORS=https://your-backend.up.railway.app
-AUTH_CORS=https://your-storefront.up.railway.app,https://your-backend.up.railway.app
-COOKIE_SECRET=<generate-a-random-string>
-JWT_SECRET=<generate-a-random-string>
-```
-
-- `DATABASE_URL` and `REDIS_URL` are auto-injected if you link the databases
-
-### 5. Add the Storefront service
-
-- Click "New" → "GitHub Repo" → select the same repo again
-- Set **Root Directory** to `/`
-- Set **Dockerfile Path** to `apps/storefront/Dockerfile`
-- Under "Variables", add:
-
-```
-NODE_ENV=production
-NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=<your-publishable-api-key>
-NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://your-backend.up.railway.app
-NEXT_PUBLIC_BASE_URL=https://your-storefront.up.railway.app
+PowerShell:
+```powershell
+-join ((1..32) | ForEach-Object { '{0:x2}' -f (Get-Random -Maximum 256) })
 ```
 
-### 6. Link databases
+Bash/macOS:
+```bash
+openssl rand -hex 32
+```
 
-- Click on the Backend service → "Variables" → "Reference"
-- Link `DATABASE_URL` from PostgreSQL
-- Link `REDIS_URL` from Redis
+---
 
-### 7. Deploy
+## Step 3: Create Admin User & Get Publishable Key
 
-- Railway auto-builds on push to GitHub
-- Monitor logs in the Railway dashboard
+After the backend is deployed and running:
+
+1. In Railway dashboard, open your service → click **Shell** (or use the CLI)
+2. Run:
+   ```
+   npx medusa user -e admin@vabjosh.com -p admin123456
+   ```
+3. Open `https://<your-railway-url>/app` in your browser
+4. Log in with the credentials above
+5. Go to **Settings** → **Publishable API Keys**
+6. Copy the key (starts with `pk_`)
+
+---
+
+## Step 4: Deploy Storefront on Vercel
+
+1. Go to [vercel.com](https://vercel.com) and sign up with GitHub
+2. Click **Add New** → **Project** → Import `vabjosh/vabjosh`
+3. Configure:
+   - **Framework Preset**: Next.js
+   - **Root Directory**: `apps/storefront`
+4. Add **Environment Variables**:
+
+   | Variable | Value |
+   |----------|-------|
+   | `NEXT_PUBLIC_MEDUSA_BACKEND_URL` | `https://<your-railway-url>` |
+   | `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | `pk_...` *(from Step 3)* |
+   | `NEXT_PUBLIC_BASE_URL` | `https://<your-vercel-url>` *(update after first deploy)* |
+   | `NEXT_PUBLIC_DEFAULT_REGION` | `in` |
+   | `REVALIDATE_SECRET` | *(any random string)* |
+
+5. Click **Deploy**
+
+---
+
+## Step 5: Update CORS (Important!)
+
+After both are deployed, go back to Railway Variables and update CORS with the actual Vercel URL:
+
+```
+STORE_CORS=https://tantu-by-ladachi-silk.vercel.app
+ADMIN_CORS=https://tantu-by-ladachi-silk.vercel.app,https://your-railway-url.up.railway.app
+AUTH_CORS=https://tantu-by-ladachi-silk.vercel.app,https://your-railway-url.up.railway.app
+```
+
+Railway auto-redeploys on variable changes.
+
+---
+
+## Optional: Add Redis (improves performance)
+
+In Railway: click **New** → **Database** → **Redis**, then add `REDIS_URL` to the backend variables.
+
+## Optional: Custom Domain
+
+- **Vercel**: Project Settings → Domains
+- **Railway**: Service Settings → Networking → Custom Domain
+
+---
 
 ## URLs after deployment
 
-- Backend API: `https://your-backend.up.railway.app`
-- Admin Panel: `https://your-backend.up.railway.app/app`
-- Storefront: `https://your-storefront.up.railway.app`
+- **Storefront**: `https://your-storefront.vercel.app`
+- **Backend API**: `https://your-railway-url.up.railway.app`
+- **Admin Panel**: `https://your-railway-url.up.railway.app/app`
 
-## Local testing (Docker Compose)
+---
 
-```bash
-cp apps/backend/.env.production.example apps/backend/.env
-# Edit apps/backend/.env with your values
-docker-compose up --build
-```
+## Troubleshooting
 
-- Backend: http://localhost:9000
-- Storefront: http://localhost:8000
-- Admin: http://localhost:9000/app
+| Issue | Fix |
+|-------|-----|
+| Build fails on Railway | Check logs; ensure `DATABASE_URL` is set |
+| "Invalid publishable key" | Update `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` in Vercel, redeploy |
+| CORS errors in browser | Update CORS vars on Railway with exact Vercel URL (no trailing slash) |
+| 500 on add to cart | Ensure backend has seeded data and publishable key matches |
+| Neon connection timeout | Free tier suspends after 5 min idle; first request wakes it (~1-2s) |
