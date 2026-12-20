@@ -128,9 +128,17 @@ export async function middleware(request: NextRequest) {
   // Set a cache id to invalidate the cache for this instance only
   const cacheId = await setCacheId(request, response)
 
-  const regionMap = await getRegionMap(cacheId)
+  let regionMap: Map<string, HttpTypes.StoreRegion> | undefined
+  try {
+    regionMap = await getRegionMap(cacheId)
+  } catch {
+    // Backend unreachable (e.g. Render free tier cold start) — serve the
+    // page with the default country code so the site isn't completely broken.
+  }
 
-  const countryCode = regionMap && (await getCountryCode(request, regionMap))
+  const countryCode = regionMap
+    ? await getCountryCode(request, regionMap)
+    : DEFAULT_REGION
 
   const urlHasCountryCode =
     countryCode &&
