@@ -16,13 +16,16 @@ RUN pnpm medusa build
 
 FROM base AS runner
 ENV NODE_ENV=production
-WORKDIR /app/apps/backend
+WORKDIR /app
 
+COPY --from=deps /app/package.json /app/pnpm-lock.yaml /app/pnpm-workspace.yaml /app/.npmrc ./
+COPY --from=deps /app/apps/backend/package.json apps/backend/package.json
+RUN pnpm install --frozen-lockfile --filter @vabjosh-commerce/backend
+
+WORKDIR /app/apps/backend
 COPY --from=builder /app/apps/backend/.medusa .medusa
 COPY --from=builder /app/apps/backend/medusa-config.ts medusa-config.ts
-COPY --from=builder /app/apps/backend/package.json package.json
-COPY --from=builder /app/node_modules /app/node_modules
-COPY --from=builder /app/apps/backend/node_modules node_modules
+COPY --from=builder /app/apps/backend/tsconfig.json tsconfig.json
 COPY --from=builder /app/apps/backend/src src
 COPY apps/backend/docker-entrypoint.sh docker-entrypoint.sh
 RUN chmod +x docker-entrypoint.sh
