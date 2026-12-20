@@ -15,12 +15,13 @@ WORKDIR /app/apps/backend
 RUN pnpm medusa build
 
 FROM base AS runner
-ENV NODE_ENV=production
 WORKDIR /app
 
 COPY --from=deps /app/package.json /app/pnpm-lock.yaml /app/pnpm-workspace.yaml /app/.npmrc ./
 COPY --from=deps /app/apps/backend/package.json apps/backend/package.json
 RUN pnpm install --frozen-lockfile --filter @vabjosh-commerce/backend
+
+ENV NODE_ENV=production
 
 WORKDIR /app/apps/backend
 COPY --from=builder /app/apps/backend/.medusa .medusa
