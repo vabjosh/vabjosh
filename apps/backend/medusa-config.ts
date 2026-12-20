@@ -31,6 +31,9 @@ loadEnv(process.env.NODE_ENV || "development", process.cwd());
 const redisUrl = process.env.REDIS_URL;
 
 module.exports = defineConfig({
+  admin: {
+    disable: process.env.DISABLE_MEDUSA_ADMIN === "true",
+  },
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
     redisUrl,
