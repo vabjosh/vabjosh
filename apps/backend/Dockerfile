@@ -22,6 +22,7 @@ COPY --from=deps /app/apps/backend/package.json apps/backend/package.json
 RUN pnpm install --frozen-lockfile --filter @vabjosh-commerce/backend
 
 ENV NODE_ENV=production
+ENV DISABLE_MEDUSA_ADMIN=true
 
 WORKDIR /app/apps/backend
 COPY --from=builder /app/apps/backend/.medusa .medusa
