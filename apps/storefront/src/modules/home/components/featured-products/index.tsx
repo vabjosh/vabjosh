@@ -7,23 +7,27 @@ export default async function FeaturedProducts({
 }: {
   countryCode: string
 }) {
-  const { collections } = await listCollections({
-    limit: "3",
-    fields: "*products",
-  })
-  const region = await getRegion(countryCode)
+  try {
+    const { collections } = await listCollections({
+      limit: "3",
+      fields: "*products",
+    })
+    const region = await getRegion(countryCode)
 
-  if (!collections || !region) {
+    if (!collections || !region) {
+      return null
+    }
+
+    return (
+      <ul className="flex flex-col gap-y-0 bg-tantu-cream-50">
+        {collections.map((collection) => (
+          <li key={collection.id}>
+            <ProductRail collection={collection} region={region} />
+          </li>
+        ))}
+      </ul>
+    )
+  } catch {
     return null
   }
-
-  return (
-    <ul className="flex flex-col gap-y-0 bg-tantu-cream-50">
-      {collections.map((collection) => (
-        <li key={collection.id}>
-          <ProductRail collection={collection} region={region} />
-        </li>
-      ))}
-    </ul>
-  )
 }

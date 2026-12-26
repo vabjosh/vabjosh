@@ -14,7 +14,26 @@ export async function generateMetadata(props: {
   params: Promise<{ countryCode: string }>
 }): Promise<Metadata> {
   const { countryCode } = await props.params
-  const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
+  const origin = await getSiteOrigin()
+
+  let alternates: Metadata["alternates"] = { canonical: `${origin}/${countryCode}` }
+  try {
+    const regions = await listRegions()
+    alternates = {
+      canonical: `${origin}/${countryCode}`,
+      languages: {
+        ...Object.fromEntries(
+          listCountryCodes(regions).map((code) => [
+            `en-${code.toUpperCase()}`,
+            `${origin}/${code}`,
+          ])
+        ),
+        "x-default": origin,
+      },
+    }
+  } catch {
+    // Backend unreachable — use minimal alternates
+  }
 
   return {
     title: "Tantu by Ladachi Silk — Authentic Indian Handloom Sarees & Textiles",
@@ -26,31 +45,26 @@ export async function generateMetadata(props: {
       description: "Authentic handloom sarees and fabrics woven with centuries of tradition.",
       type: "website",
     },
-    alternates: {
-      canonical: `${origin}/${countryCode}`,
-      languages: {
-        ...Object.fromEntries(
-          listCountryCodes(regions).map((code) => [
-            `en-${code.toUpperCase()}`,
-            `${origin}/${code}`,
-          ])
-        ),
-        "x-default": origin,
-      },
-    },
+    alternates,
   }
 }
 
 export default async function Home(props: {
   params: Promise<{ countryCode: string }>
 }) {
-  const params = await props.params
+  const { countryCode } = await (await props).params
 
-  const { countryCode } = params
-
-  const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
+  const origin = await getSiteOrigin()
   const homeUrl = `${origin}/${countryCode}`
-  const returnPolicies = buildRegionsReturnPolicies(regions)
+
+  let returnPolicies: ReturnType<typeof buildRegionsReturnPolicies> = []
+  try {
+    const regions = await listRegions()
+    returnPolicies = buildRegionsReturnPolicies(regions)
+  } catch {
+    // Backend unreachable — skip return policies in structured data
+  }
+
   const structuredData = [
     {
       "@context": "https://schema.org",

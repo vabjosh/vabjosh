@@ -4,19 +4,28 @@ import { Text, clx } from "@medusajs/ui"
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
 
 export default async function Footer() {
-  const [{ collections }, product_categories] = await Promise.all([
-    listCollections({
-      offset: "0",
-      limit: "6",
-      fields: "id,handle,title",
-    }),
-    listCategories({
-      offset: 0,
-      limit: 6,
-      fields:
-        "id,name,handle,parent_category_id,category_children.id,category_children.name,category_children.handle",
-    }),
-  ])
+  let collections: any[] = []
+  let product_categories: any[] = []
+
+  try {
+    const [collectionsResult, categoriesResult] = await Promise.all([
+      listCollections({
+        offset: "0",
+        limit: "6",
+        fields: "id,handle,title",
+      }),
+      listCategories({
+        offset: 0,
+        limit: 6,
+        fields:
+          "id,name,handle,parent_category_id,category_children.id,category_children.name,category_children.handle",
+      }),
+    ])
+    collections = collectionsResult.collections || []
+    product_categories = categoriesResult || []
+  } catch {
+    // Backend unreachable — show footer without dynamic links
+  }
 
   return (
     <footer className="bg-tantu-purple-900 text-white w-full">
