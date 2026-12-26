@@ -1,9 +1,7 @@
 import { listCategories } from "@/lib/data/categories"
 import { listCollections } from "@/lib/data/collections"
 import { Text, clx } from "@medusajs/ui"
-
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
-import MedusaCTA from "@/modules/layout/components/medusa-cta"
 
 export default async function Footer() {
   const [{ collections }, product_categories] = await Promise.all([
@@ -21,193 +19,124 @@ export default async function Footer() {
   ])
 
   return (
-    <footer className="border-t border-ui-border-base w-full">
-      <div className="content-container flex flex-col w-full">
-        <div className="flex flex-col gap-y-6 xsmall:flex-row items-start justify-between py-40">
-          <div>
-            <LocalizedClientLink
-              href="/"
-              className="txt-compact-xlarge-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase"
-            >
-              Tantu <span className="text-xs font-normal txt-ui-fg-muted">by Ladachi Silk</span>
-            </LocalizedClientLink>
-          </div>
-          <div className="text-small-regular gap-10 md:gap-x-16 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
-            {product_categories && product_categories?.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="txt-small-plus txt-ui-fg-base">
-                  Categories
-                </span>
-                <ul
-                  className="grid grid-cols-1 gap-2"
-                  data-testid="footer-categories"
-                >
-                  {product_categories?.slice(0, 6).map((c) => {
-                    if (c.parent_category_id) {
-                      return
-                    }
+    <footer className="bg-tantu-purple-900 text-white w-full">
+      {/* Decorative top border */}
+      <div className="tantu-border-pattern" />
 
-                    const children =
-                      c.category_children?.map((child) => ({
-                        name: child.name,
-                        handle: child.handle,
-                        id: child.id,
-                      })) || null
-
-                    return (
-                      <li
-                        className="flex flex-col gap-2 text-ui-fg-subtle txt-small"
-                        key={c.id}
-                      >
-                        <LocalizedClientLink
-                          className={clx(
-                            "hover:text-ui-fg-base",
-                            children && "txt-small-plus"
-                          )}
-                          href={`/categories/${c.handle}`}
-                          data-testid="category-link"
-                        >
-                          {c.name}
-                        </LocalizedClientLink>
-                        {children && (
-                          <ul className="grid grid-cols-1 ml-3 gap-2">
-                            {children &&
-                              children.map((child) => (
-                                <li key={child.id}>
-                                  <LocalizedClientLink
-                                    className="hover:text-ui-fg-base"
-                                    href={`/categories/${child.handle}`}
-                                    data-testid="category-link"
-                                  >
-                                    {child.name}
-                                  </LocalizedClientLink>
-                                </li>
-                              ))}
-                          </ul>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ul>
+      <div className="content-container">
+        {/* Main footer content */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 py-12 sm:py-16">
+          {/* Brand */}
+          <div className="sm:col-span-2 md:col-span-1">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-10 h-10 rounded-full bg-tantu-gold-400 flex items-center justify-center">
+                <span className="text-tantu-purple-900 font-serif text-lg font-bold">T</span>
               </div>
-            )}
-            {collections && collections.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="txt-small-plus txt-ui-fg-base">
-                  Collections
-                </span>
-                <ul
-                  className={clx(
-                    "grid grid-cols-1 gap-2 text-ui-fg-subtle txt-small",
-                    {
-                      "grid-cols-2": (collections?.length || 0) > 3,
-                    }
-                  )}
-                >
-                  {collections?.slice(0, 6).map((c) => (
+              <div>
+                <div className="font-semibold text-lg tracking-wide">TANTU</div>
+                <div className="text-tantu-gold-400 text-[9px] tracking-[0.2em]">तन्तु · BY LADACHI SILK</div>
+              </div>
+            </div>
+            <p className="text-tantu-purple-200 text-sm leading-relaxed mb-4 max-w-xs">
+              Celebrating India&apos;s textile heritage. Authentic handloom sarees and fabrics from master weavers.
+            </p>
+            <div className="flex gap-3 text-tantu-purple-300">
+              <span className="text-xs">Banarasi</span>
+              <span className="text-tantu-gold-600">·</span>
+              <span className="text-xs">Kanjeevaram</span>
+              <span className="text-tantu-gold-600">·</span>
+              <span className="text-xs">Paithani</span>
+              <span className="text-tantu-gold-600">·</span>
+              <span className="text-xs">Chanderi</span>
+            </div>
+          </div>
+
+          {/* Categories */}
+          {product_categories && product_categories.length > 0 && (
+            <div>
+              <h3 className="text-tantu-gold-400 text-xs uppercase tracking-[0.15em] font-semibold mb-4">
+                Categories
+              </h3>
+              <ul className="space-y-2.5" data-testid="footer-categories">
+                {product_categories.slice(0, 6).map((c) => {
+                  if (c.parent_category_id) return null
+                  return (
                     <li key={c.id}>
                       <LocalizedClientLink
-                        className="hover:text-ui-fg-base"
-                        href={`/collections/${c.handle}`}
+                        className="text-tantu-purple-200 hover:text-tantu-gold-400 text-sm transition-colors"
+                        href={`/categories/${c.handle}`}
+                        data-testid="category-link"
                       >
-                        {c.title}
+                        {c.name}
                       </LocalizedClientLink>
                     </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <div className="flex flex-col gap-y-2">
-              <span className="txt-small-plus txt-ui-fg-base">
-                Customer service
-              </span>
-              <ul className="grid grid-cols-1 gap-y-2 text-ui-fg-subtle txt-small">
-                <li>
-                  <LocalizedClientLink
-                    className="hover:text-ui-fg-base"
-                    href="/shipping"
-                  >
-                    Shipping information
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    className="hover:text-ui-fg-base"
-                    href="/returns"
-                  >
-                    Return policy
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    className="hover:text-ui-fg-base"
-                    href="/terms"
-                  >
-                    Terms of service
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    className="hover:text-ui-fg-base"
-                    href="/privacy"
-                  >
-                    Privacy policy
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    className="hover:text-ui-fg-base"
-                    href="/contact"
-                  >
-                    Contact
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    className="hover:text-ui-fg-base"
-                    href="/search"
-                  >
-                    Search
-                  </LocalizedClientLink>
-                </li>
+                  )
+                })}
               </ul>
             </div>
-            <div className="flex flex-col gap-y-2">
-              <span className="txt-small-plus txt-ui-fg-base">Tantu by Ladachi Silk</span>
-              <ul className="grid grid-cols-1 gap-y-2 text-ui-fg-subtle txt-small">
-                <li>
-                  <LocalizedClientLink
-                    className="hover:text-ui-fg-base"
-                    href="/about"
-                  >
-                    About Us
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    className="hover:text-ui-fg-base"
-                    href="/store"
-                  >
-                    Shop All
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    className="hover:text-ui-fg-base"
-                    href="/contact"
-                  >
-                    Wholesale Inquiries
-                  </LocalizedClientLink>
-                </li>
+          )}
+
+          {/* Collections */}
+          {collections && collections.length > 0 && (
+            <div>
+              <h3 className="text-tantu-gold-400 text-xs uppercase tracking-[0.15em] font-semibold mb-4">
+                Collections
+              </h3>
+              <ul className="space-y-2.5">
+                {collections.slice(0, 6).map((c) => (
+                  <li key={c.id}>
+                    <LocalizedClientLink
+                      className="text-tantu-purple-200 hover:text-tantu-gold-400 text-sm transition-colors"
+                      href={`/collections/${c.handle}`}
+                    >
+                      {c.title}
+                    </LocalizedClientLink>
+                  </li>
+                ))}
               </ul>
             </div>
+          )}
+
+          {/* Help */}
+          <div>
+            <h3 className="text-tantu-gold-400 text-xs uppercase tracking-[0.15em] font-semibold mb-4">
+              Help & Support
+            </h3>
+            <ul className="space-y-2.5">
+              {[
+                { label: "Shipping Info", href: "/shipping" },
+                { label: "Returns & Exchange", href: "/returns" },
+                { label: "Terms of Service", href: "/terms" },
+                { label: "Privacy Policy", href: "/privacy" },
+                { label: "Contact Us", href: "/contact" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <LocalizedClientLink
+                    className="text-tantu-purple-200 hover:text-tantu-gold-400 text-sm transition-colors"
+                    href={link.href}
+                  >
+                    {link.label}
+                  </LocalizedClientLink>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        <div className="flex w-full mb-16 justify-between text-ui-fg-muted">
-          <Text className="txt-compact-small">
-            © {new Date().getFullYear()} Tantu by Ladachi Silk. All rights reserved.
+
+        {/* Bottom bar */}
+        <div className="border-t border-tantu-purple-700 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <Text className="text-tantu-purple-300 text-xs">
+            &copy; {new Date().getFullYear()} Tantu by Ladachi Silk. All rights reserved.
           </Text>
-          <MedusaCTA />
+          <div className="flex items-center gap-4 text-tantu-purple-400 text-xs">
+            <span>UPI</span>
+            <span>·</span>
+            <span>Cards</span>
+            <span>·</span>
+            <span>Net Banking</span>
+            <span>·</span>
+            <span>COD</span>
+          </div>
         </div>
       </div>
     </footer>

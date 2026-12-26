@@ -1,6 +1,6 @@
 import { SEARCH_PRICE_CURRENCIES } from "@/lib/search-client"
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
-import LogoIcon from "@/modules/common/icons/logo"
+import AnnouncementBar from "@/modules/layout/components/announcement-bar"
 import { MegaMenuWrapper } from "@/modules/layout/components/mega-menu"
 import NavSessionActions from "@/modules/layout/components/nav-session-actions"
 import Search from "@/modules/layout/components/search"
@@ -13,38 +13,60 @@ export async function NavigationHeader({
   currencyCode?: string
 }) {
   return (
-    <div className="sticky top-0 inset-x-0 group bg-white text-zinc-900 small:p-4 p-2 text-sm border-b duration-200 border-ui-border-base z-50">
-      <header className="flex w-full content-container relative small:mx-auto justify-between">
-        <div className="small:mx-auto flex justify-between items-center min-w-full">
-          <div className="flex items-center small:space-x-4">
-            <LocalizedClientLink
-              className="hover:text-ui-fg-base flex items-center w-fit"
-              href="/"
-            >
-              <span className="small:text-base text-sm font-medium flex items-center">
-                <LogoIcon className="inline mr-2" />
-                Tantu <span className="text-xs font-normal text-neutral-400 ml-1 hidden small:inline">by Ladachi Silk</span>
+    <div className="sticky top-0 inset-x-0 z-50">
+      <AnnouncementBar />
+      {/* Decorative top border */}
+      <div className="tantu-border-pattern" />
+      <header className="bg-white border-b border-tantu-cream-400">
+        {/* Main nav row */}
+        <div className="content-container flex items-center justify-between py-2.5 sm:py-3">
+          {/* Logo */}
+          <LocalizedClientLink
+            href="/"
+            className="flex items-center gap-2 shrink-0"
+          >
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-tantu-purple-700 flex items-center justify-center">
+              <span className="text-tantu-gold-400 font-serif text-sm sm:text-lg font-bold">
+                T
               </span>
-            </LocalizedClientLink>
+            </div>
+            <div className="flex flex-col leading-tight">
+              <span className="text-tantu-purple-700 font-semibold text-sm sm:text-lg tracking-wide">
+                TANTU
+              </span>
+              <span className="text-tantu-gold-600 text-[8px] sm:text-[10px] tracking-[0.2em] font-medium hidden xsmall:block">
+                तन्तु · BY LADACHI SILK
+              </span>
+            </div>
+          </LocalizedClientLink>
 
-            <nav>
-              <ul className="space-x-4 hidden small:flex">
-                <li>
-                  <Suspense fallback={<SkeletonMegaMenu />}>
-                    <MegaMenuWrapper />
-                  </Suspense>
-                </li>
-              </ul>
-            </nav>
-          </div>
-          <div className="flex justify-end items-center gap-2">
+          {/* Search bar — desktop */}
+          <div className="hidden small:flex flex-1 max-w-md mx-8">
             <Search currencyCode={currencyCode} />
+          </div>
 
-            <div className="h-4 w-px bg-neutral-300" />
-
+          {/* Actions */}
+          <div className="flex items-center gap-3 sm:gap-4">
+            {/* Mobile search */}
+            <div className="small:hidden">
+              <Search currencyCode={currencyCode} />
+            </div>
             <NavSessionActions />
           </div>
         </div>
+
+        {/* Category nav row — desktop */}
+        <nav className="hidden small:block border-t border-tantu-cream-300 bg-tantu-cream-50">
+          <div className="content-container">
+            <ul className="flex items-center justify-center gap-1">
+              <li>
+                <Suspense fallback={<SkeletonMegaMenu />}>
+                  <MegaMenuWrapper />
+                </Suspense>
+              </li>
+            </ul>
+          </div>
+        </nav>
       </header>
     </div>
   )

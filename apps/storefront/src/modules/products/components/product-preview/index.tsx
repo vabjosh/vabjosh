@@ -31,9 +31,10 @@ export default async function ProductPreview({
     <LocalizedClientLink href={`/products/${product.handle}`} className="group">
       <div
         data-testid="product-wrapper"
-        className="flex flex-col gap-4 relative aspect-[3/5] w-full overflow-hidden p-4 bg-white shadow-borders-base rounded-lg group-hover:shadow-[0_0_0_4px_rgba(0,0,0,0.1)] transition-shadow ease-in-out duration-150"
+        className="flex flex-col bg-white rounded-lg overflow-hidden border border-tantu-cream-400 hover:border-tantu-purple-300 hover:shadow-lg transition-all duration-300"
       >
-        <div className="w-full h-full p-10">
+        {/* Image */}
+        <div className="relative aspect-[3/4] w-full overflow-hidden bg-tantu-cream-100">
           <Thumbnail
             thumbnail={product.thumbnail}
             images={product.images}
@@ -41,36 +42,61 @@ export default async function ProductPreview({
             size="square"
             isFeatured={isFeatured}
           />
+          {/* Wishlist button */}
+          <button
+            className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors shadow-sm"
+            aria-label="Add to wishlist"
+            onClick={(e) => e.preventDefault()}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-tantu-purple-600">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+          {/* Stock badge */}
+          {inventoryQuantity !== undefined && inventoryQuantity <= 5 && inventoryQuantity > 0 && (
+            <div className="absolute top-2 left-2 bg-tantu-maroon-500 text-white text-[10px] px-2 py-0.5 rounded-sm font-medium">
+              Only {inventoryQuantity} left
+            </div>
+          )}
         </div>
-        <div className="flex flex-col txt-compact-medium">
-          <Text className="text-neutral-600 text-xs">BRAND</Text>
-          <Text className="text-ui-fg-base" data-testid="product-title">
+
+        {/* Details */}
+        <div className="p-3 sm:p-4 flex flex-col gap-1.5">
+          <Text
+            className="text-tantu-purple-800 font-medium text-sm leading-snug line-clamp-2 group-hover:text-tantu-purple-600 transition-colors"
+            data-testid="product-title"
+          >
             {product.title}
           </Text>
-        </div>
-        <div className="flex flex-col gap-0">
-          {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
-          <Text className="text-neutral-600 text-[0.6rem]">Excl. VAT</Text>
-        </div>
-        <div className="flex justify-between">
-          <div className="flex flex-row gap-1 items-center">
+
+          <div className="flex items-center justify-between mt-1">
+            <div className="flex flex-col">
+              {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+              <Text className="text-tantu-purple-300 text-[10px]">Incl. GST</Text>
+            </div>
+            <PreviewAddToCart product={product} region={region} />
+          </div>
+
+          {/* Stock indicator */}
+          <div className="flex items-center gap-1.5 mt-1">
             <span
-              className={clx({
-                "text-green-500": inventoryQuantity && inventoryQuantity > 50,
-                "text-orange-500":
+              className={clx("w-1.5 h-1.5 rounded-full", {
+                "bg-green-500": inventoryQuantity && inventoryQuantity > 50,
+                "bg-orange-500":
                   inventoryQuantity &&
                   inventoryQuantity <= 50 &&
                   inventoryQuantity > 0,
-                "text-red-500": inventoryQuantity === 0,
+                "bg-red-500": inventoryQuantity === 0,
               })}
-            >
-              •
-            </span>
-            <Text className="text-neutral-600 text-xs">
-              {inventoryQuantity} left
+            />
+            <Text className="text-neutral-500 text-[10px]">
+              {inventoryQuantity && inventoryQuantity > 50
+                ? "In Stock"
+                : inventoryQuantity && inventoryQuantity > 0
+                  ? `${inventoryQuantity} left`
+                  : "Out of Stock"}
             </Text>
           </div>
-          <PreviewAddToCart product={product} region={region} />
         </div>
       </div>
     </LocalizedClientLink>

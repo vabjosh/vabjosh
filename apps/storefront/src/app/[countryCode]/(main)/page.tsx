@@ -17,9 +17,15 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "Medusa Next.js Starter Template",
+    title: "Tantu by Ladachi Silk — Authentic Indian Handloom Sarees & Textiles",
     description:
-      "A performant frontend ecommerce starter template with Next.js 16 and Medusa.",
+      "Shop authentic handloom sarees, silk fabrics & Indian textiles. Banarasi, Kanjeevaram, Chanderi, Paithani sarees from master weavers. Free shipping above ₹2,999.",
+    keywords: ["Indian sarees", "handloom sarees", "silk sarees", "Banarasi", "Kanjeevaram", "Paithani", "Chanderi", "Indian textiles", "buy sarees online"],
+    openGraph: {
+      title: "Tantu by Ladachi Silk — The Art of Indian Textiles",
+      description: "Authentic handloom sarees and fabrics woven with centuries of tradition.",
+      type: "website",
+    },
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {
@@ -72,7 +78,7 @@ export default async function Home(props: {
   ]
 
   return (
-    <div className="flex flex-col gap-y-2 m-2">
+    <div className="flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}

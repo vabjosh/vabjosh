@@ -19,6 +19,13 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
+  title: {
+    default: "Tantu by Ladachi Silk — Indian Handloom Sarees & Textiles",
+    template: "%s | Tantu by Ladachi Silk",
+  },
+  description:
+    "Shop authentic Indian handloom sarees, silk fabrics & textiles. Banarasi, Kanjeevaram, Chanderi, Paithani from master weavers. Free shipping above ₹2,999.",
+  robots: { index: true, follow: true },
 }
 
 export default function RootLayout(props: { children: React.ReactNode }) {

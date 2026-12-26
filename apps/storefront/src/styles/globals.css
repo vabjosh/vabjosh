@@ -49,9 +49,35 @@
   }
 }
 
+@layer base {
+  :root {
+    --tantu-purple: #4A154B;
+    --tantu-purple-light: #6B2D7B;
+    --tantu-gold: #D4AF37;
+    --tantu-gold-light: #E8C95C;
+    --tantu-cream: #FFF9F0;
+    --tantu-maroon: #8B2323;
+  }
+}
+
 @layer components {
   .content-container {
-    @apply max-w-[1440px] w-full mx-auto px-6;
+    @apply max-w-[1440px] w-full mx-auto px-4 sm:px-6;
+  }
+
+  .tantu-border-pattern {
+    background: linear-gradient(90deg,
+      var(--tantu-purple) 0%,
+      var(--tantu-gold) 25%,
+      var(--tantu-maroon) 50%,
+      var(--tantu-gold) 75%,
+      var(--tantu-purple) 100%
+    );
+    height: 3px;
+  }
+
+  .tantu-gradient-bg {
+    background: linear-gradient(180deg, var(--tantu-cream) 0%, #F5EDE4 100%);
   }
 
   .contrast-btn {

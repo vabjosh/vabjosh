@@ -1,6 +1,5 @@
 import { getProductsById } from "@/lib/data/products"
 import { HttpTypes } from "@medusajs/types"
-import { Text } from "@medusajs/ui"
 
 import InteractiveLink from "@/modules/common/components/interactive-link"
 import ProductPreview from "@/modules/products/components/product-preview"
@@ -24,14 +23,21 @@ export default async function ProductRail({
   })
 
   return (
-    <div className="content-container py-12 small:py-24 bg-neutral-100">
-      <div className="flex justify-between mb-8">
-        <Text className="text-base">{collection.title}</Text>
+    <section className="content-container py-8 sm:py-12">
+      {/* Section header */}
+      <div className="flex items-center justify-between mb-6 sm:mb-8">
+        <div className="flex items-center gap-3">
+          <span className="block w-8 h-px bg-tantu-gold-400" />
+          <h2 className="text-tantu-purple-800 font-serif text-lg sm:text-xl font-medium">
+            {collection.title}
+          </h2>
+          <span className="block w-8 h-px bg-tantu-gold-400" />
+        </div>
         <InteractiveLink href={`/collections/${collection.handle}`}>
-          View all
+          View All →
         </InteractiveLink>
       </div>
-      <ul className="grid grid-cols-1 small:grid-cols-4 gap-x-3 gap-y-3 small:gap-y-36">
+      <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
         {productsWithPrices &&
           productsWithPrices.map((product) => (
             <li key={product.id}>
@@ -39,6 +45,6 @@ export default async function ProductRail({
             </li>
           ))}
       </ul>
-    </div>
+    </section>
   )
 }
